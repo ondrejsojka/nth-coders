@@ -1,0 +1,439 @@
+{
+  "config": {
+    "models": {
+      "openrouter_olmo": "OLMo 3.1 32B Instruct",
+      "openai_gpt54mini": "GPT-5.4-mini",
+      "codex_chatgpt": "GPT-5.5 (codex)"
+    },
+    "tasks": [
+      "nostalgia_binary",
+      "nostalgia_subclass"
+    ],
+    "tuning_seed": 42,
+    "tuning_n_per_class": 20,
+    "bootstrap_resamples": 10000,
+    "codebook_path": "/home/agent/codebookss/mullerproksch_codebook_c1.txt",
+    "gold_rule_binary": "nostalgic_at_least_3 (>=3 of 4 coders)",
+    "gold_rule_subclass": "majority vote over coders' sub-labels on gold-nostalgic items; ties excluded"
+  },
+  "per_model_task": {
+    "openrouter_olmo|nostalgia_binary": {
+      "n_eval": 1160,
+      "kappa": 0.1826038342379278,
+      "kappa_ci": [
+        0.10114109085317421,
+        0.26295033965610215
+      ],
+      "accuracy": 0.8956896551724138,
+      "macro_f1": 0.5766563816728045,
+      "weighted_f1": 0.8611567586367064,
+      "worst5_recall": [
+        [
+          "nostalgic",
+          0.12213740458015267,
+          131
+        ],
+        [
+          "not nostalgic",
+          0.9941690962099126,
+          1029
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "nostalgic",
+            "not nostalgic"
+          ],
+          115
+        ],
+        [
+          [
+            "not nostalgic",
+            "nostalgic"
+          ],
+          6
+        ]
+      ],
+      "support": {
+        "not nostalgic": 1029,
+        "nostalgic": 131
+      },
+      "n_unparsed": 0
+    },
+    "openrouter_olmo|nostalgia_subclass": {
+      "n_eval": 124,
+      "kappa": 0.5376009944064637,
+      "kappa_ci": [
+        0.39244015483822575,
+        0.6689752236439134
+      ],
+      "accuracy": 0.7580645161290323,
+      "macro_f1": 0.6993970315398886,
+      "weighted_f1": 0.7862394517924471,
+      "worst5_recall": [
+        [
+          "BOTH",
+          0.6666666666666666,
+          6
+        ],
+        [
+          "CULTURAL",
+          0.7340425531914894,
+          94
+        ],
+        [
+          "NEITHER",
+          0.8,
+          15
+        ],
+        [
+          "ECONOMIC",
+          1.0,
+          9
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "CULTURAL",
+            "NEITHER"
+          ],
+          21
+        ],
+        [
+          [
+            "CULTURAL",
+            "BOTH"
+          ],
+          4
+        ],
+        [
+          [
+            "NEITHER",
+            "ECONOMIC"
+          ],
+          2
+        ],
+        [
+          [
+            "BOTH",
+            "NEITHER"
+          ],
+          1
+        ],
+        [
+          [
+            "NEITHER",
+            "CULTURAL"
+          ],
+          1
+        ]
+      ],
+      "support": {
+        "BOTH": 6,
+        "CULTURAL": 94,
+        "NEITHER": 15,
+        "ECONOMIC": 9
+      },
+      "n_unparsed": 0
+    },
+    "openai_gpt54mini|nostalgia_binary": {
+      "n_eval": 1160,
+      "kappa": 0.5819079716972184,
+      "kappa_ci": [
+        0.508490265891206,
+        0.6499145330247403
+      ],
+      "accuracy": 0.9017241379310345,
+      "macro_f1": 0.7900565818468162,
+      "weighted_f1": 0.9085878647825468,
+      "worst5_recall": [
+        [
+          "nostalgic",
+          0.7633587786259542,
+          131
+        ],
+        [
+          "not nostalgic",
+          0.9193391642371235,
+          1029
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "not nostalgic",
+            "nostalgic"
+          ],
+          83
+        ],
+        [
+          [
+            "nostalgic",
+            "not nostalgic"
+          ],
+          31
+        ]
+      ],
+      "support": {
+        "not nostalgic": 1029,
+        "nostalgic": 131
+      },
+      "n_unparsed": 0
+    },
+    "openai_gpt54mini|nostalgia_subclass": {
+      "n_eval": 124,
+      "kappa": 0.6984802431610941,
+      "kappa_ci": [
+        0.5547246359440358,
+        0.8227622660008312
+      ],
+      "accuracy": 0.8709677419354839,
+      "macro_f1": 0.7542084726867336,
+      "weighted_f1": 0.8733897939367785,
+      "worst5_recall": [
+        [
+          "NEITHER",
+          0.5333333333333333,
+          15
+        ],
+        [
+          "ECONOMIC",
+          0.8888888888888888,
+          9
+        ],
+        [
+          "CULTURAL",
+          0.9148936170212766,
+          94
+        ],
+        [
+          "BOTH",
+          1.0,
+          6
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "NEITHER",
+            "CULTURAL"
+          ],
+          4
+        ],
+        [
+          [
+            "CULTURAL",
+            "BOTH"
+          ],
+          4
+        ],
+        [
+          [
+            "CULTURAL",
+            "NEITHER"
+          ],
+          3
+        ],
+        [
+          [
+            "NEITHER",
+            "ECONOMIC"
+          ],
+          2
+        ],
+        [
+          [
+            "NEITHER",
+            "BOTH"
+          ],
+          1
+        ]
+      ],
+      "support": {
+        "BOTH": 6,
+        "CULTURAL": 94,
+        "NEITHER": 15,
+        "ECONOMIC": 9
+      },
+      "n_unparsed": 0
+    },
+    "codex_chatgpt|nostalgia_binary": {
+      "n_eval": 1160,
+      "kappa": 0.6028723285889129,
+      "kappa_ci": [
+        0.5216435821124754,
+        0.676794073224315
+      ],
+      "accuracy": 0.9310344827586207,
+      "macro_f1": 0.80075404288941,
+      "weighted_f1": 0.9254788136810425,
+      "worst5_recall": [
+        [
+          "nostalgic",
+          0.5419847328244275,
+          131
+        ],
+        [
+          "not nostalgic",
+          0.9805636540330418,
+          1029
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "nostalgic",
+            "not nostalgic"
+          ],
+          60
+        ],
+        [
+          [
+            "not nostalgic",
+            "nostalgic"
+          ],
+          20
+        ]
+      ],
+      "support": {
+        "not nostalgic": 1029,
+        "nostalgic": 131
+      },
+      "n_unparsed": 0
+    }
+  },
+  "tier_a_binary": {
+    "n_eval": 1160,
+    "per_coder_vs_gold_kappa": [
+      [
+        "nostalgic_coder01",
+        0.6227951440294404
+      ],
+      [
+        "nostalgic_coder02",
+        0.7276563567177285
+      ],
+      [
+        "nostalgic_coder03",
+        0.7110898131100406
+      ],
+      [
+        "nostalgic_coder04",
+        0.7514196935604843
+      ]
+    ],
+    "pairwise_coder_kappa": [
+      [
+        [
+          "nostalgic_coder01",
+          "nostalgic_coder02"
+        ],
+        0.6251805671709876
+      ],
+      [
+        [
+          "nostalgic_coder01",
+          "nostalgic_coder03"
+        ],
+        0.511311691330286
+      ],
+      [
+        [
+          "nostalgic_coder01",
+          "nostalgic_coder04"
+        ],
+        0.46622194458078625
+      ],
+      [
+        [
+          "nostalgic_coder02",
+          "nostalgic_coder03"
+        ],
+        0.5846714694904956
+      ],
+      [
+        [
+          "nostalgic_coder02",
+          "nostalgic_coder04"
+        ],
+        0.51686955609193
+      ],
+      [
+        [
+          "nostalgic_coder03",
+          "nostalgic_coder04"
+        ],
+        0.5058480329343766
+      ]
+    ]
+  },
+  "tier_a_binary_loo": {
+    "n_items": 1200,
+    "n_pooled_pairs": 4800,
+    "per_coder_vs_loo": [
+      [
+        "nostalgic_coder01",
+        0.6048086223573303,
+        1200
+      ],
+      [
+        "nostalgic_coder02",
+        0.687058967908204,
+        1200
+      ],
+      [
+        "nostalgic_coder03",
+        0.6380118026403845,
+        1200
+      ],
+      [
+        "nostalgic_coder04",
+        0.6111111111111112,
+        1200
+      ]
+    ],
+    "pooled_kappa": 0.6335266642714161,
+    "pooled_kappa_ci": [
+      0.6033865578441346,
+      0.6634642978925763
+    ],
+    "median_per_coder_kappa": 0.6245614568757478,
+    "p75_per_coder_kappa": 0.6502735939573394,
+    "min_per_coder_kappa": 0.6048086223573303,
+    "max_per_coder_kappa": 0.687058967908204
+  },
+  "prompt_sensitivity": [
+    {
+      "task": "nostalgia_binary",
+      "backend_tag": "openrouter_olmo",
+      "tag_a": "base",
+      "tag_b": "rewrite_v1",
+      "n": 1160,
+      "kappa_a": 0.1826038342379278,
+      "kappa_b": 0.40707778345710943,
+      "kappa_ab": 0.575282279019228
+    },
+    {
+      "task": "nostalgia_binary",
+      "backend_tag": "openai_gpt54mini",
+      "tag_a": "base",
+      "tag_b": "rewrite_v1",
+      "n": 1160,
+      "kappa_a": 0.5819079716972184,
+      "kappa_b": 0.6762813003872497,
+      "kappa_ab": 0.7260847212424826
+    },
+    {
+      "task": "nostalgia_binary",
+      "backend_tag": "codex_chatgpt",
+      "tag_a": "base",
+      "tag_b": "rewrite_v1",
+      "n": 1160,
+      "kappa_a": 0.6028723285889129,
+      "kappa_b": 0.657358749785334,
+      "kappa_ab": 0.6661870503597123
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "per_task": {
+    "frames_contentmod": {
+      "cache_path": "/home/agent/codebookss/gilardi_results/cache_codex_chatgpt_frames_contentmod_gpt55_codex_full_v1.jsonl",
+      "n_full": 311,
+      "n_eval": 294,
+      "n_tuning": 17,
+      "kappa_eval": 0.32414902875158047,
+      "kappa_eval_ci": [
+        0.2575380756402928,
+        0.39163160188467727
+      ],
+      "kappa_full": 0.3149080193152144,
+      "kappa_full_ci": [
+        0.2508703449970683,
+        0.3790170916859271
+      ],
+      "acc_eval": 0.5238095238095238,
+      "f1_macro_eval": 0.20327317610674006,
+      "f1_weighted_eval": 0.5837127708095083,
+      "legal_rate": 1.0,
+      "worst5_recall": [
+        [
+          "OTHER",
+          0.0,
+          4
+        ],
+        [
+          "EXTERNAL REGULATION AND REPUTATION",
+          0.0,
+          1
+        ],
+        [
+          "LAW AND ORDER, CRIME AND JUSTICE",
+          0.09090909090909091,
+          11
+        ],
+        [
+          "MORALITY",
+          0.25,
+          4
+        ],
+        [
+          "FAIRNESS AND EQUALITY",
+          0.42857142857142855,
+          35
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "CONSTITUTIONALITY AND JURISPRUDENCE"
+          ],
+          48
+        ],
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "SECURITY AND DEFENSE"
+          ],
+          10
+        ],
+        [
+          [
+            "LAW AND ORDER, CRIME AND JUSTICE",
+            "CONSTITUTIONALITY AND JURISPRUDENCE"
+          ],
+          9
+        ],
+        [
+          [
+            "FAIRNESS AND EQUALITY",
+            "CONSTITUTIONALITY AND JURISPRUDENCE"
+          ],
+          8
+        ],
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "OTHER"
+          ],
+          5
+        ]
+      ],
+      "support": {
+        "LAW AND ORDER, CRIME AND JUSTICE": 11,
+        "CONSTITUTIONALITY AND JURISPRUDENCE": 18,
+        "MORALITY": 4,
+        "POLICY PRESCRIPTION AND EVALUATION": 195,
+        "FAIRNESS AND EQUALITY": 35,
+        "POLITICAL": 20,
+        "SECURITY AND DEFENSE": 4,
+        "ECONOMY": 2,
+        "EXTERNAL REGULATION AND REPUTATION": 1,
+        "OTHER": 4
+      }
+    },
+    "frames_congress": {
+      "cache_path": "/home/agent/codebookss/gilardi_results/cache_codex_chatgpt_frames_congress_gpt55_codex_full_v1.jsonl",
+      "n_full": 1405,
+      "n_eval": 1388,
+      "n_tuning": 17,
+      "kappa_eval": 0.42867780109494324,
+      "kappa_eval_ci": [
+        0.400612505002502,
+        0.456435577455261
+      ],
+      "kappa_full": 0.4291843870983032,
+      "kappa_full_ci": [
+        0.40047018573259807,
+        0.45690272660061665
+      ],
+      "acc_eval": 0.48703170028818443,
+      "f1_macro_eval": 0.41895580244988356,
+      "f1_weighted_eval": 0.4881412074725903,
+      "legal_rate": 1.0,
+      "worst5_recall": [
+        [
+          "QUALITY OF LIFE",
+          0.09090909090909091,
+          33
+        ],
+        [
+          "OTHER",
+          0.22674418604651161,
+          172
+        ],
+        [
+          "MORALITY",
+          0.29347826086956524,
+          92
+        ],
+        [
+          "EXTERNAL REGULATION AND REPUTATION",
+          0.36764705882352944,
+          68
+        ],
+        [
+          "CULTURAL IDENTITY",
+          0.4,
+          10
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "ECONOMY"
+          ],
+          36
+        ],
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "HEALTH AND SAFETY"
+          ],
+          30
+        ],
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "FAIRNESS AND EQUALITY"
+          ],
+          25
+        ],
+        [
+          [
+            "EXTERNAL REGULATION AND REPUTATION",
+            "SECURITY AND DEFENSE"
+          ],
+          24
+        ],
+        [
+          [
+            "HEALTH AND SAFETY",
+            "POLICY PRESCRIPTION AND EVALUATION"
+          ],
+          23
+        ]
+      ],
+      "support": {
+        "FAIRNESS AND EQUALITY": 49,
+        "QUALITY OF LIFE": 33,
+        "POLICY PRESCRIPTION AND EVALUATION": 326,
+        "SECURITY AND DEFENSE": 93,
+        "HEALTH AND SAFETY": 213,
+        "ECONOMY": 158,
+        "CONSTITUTIONALITY AND JURISPRUDENCE": 22,
+        "POLITICAL": 92,
+        "OTHER": 172,
+        "CAPACITY AND RESOURCES": 20,
+        "MORALITY": 92,
+        "LAW AND ORDER, CRIME AND JUSTICE": 33,
+        "EXTERNAL REGULATION AND REPUTATION": 68,
+        "PUBLIC OPINION": 7,
+        "CULTURAL IDENTITY": 10
+      }
+    }
+  },
+  "prompt_sensitivity": [],
+  "config": {
+    "model": "gpt-5.5",
+    "backend": "codex_chatgpt",
+    "backend_tag": "codex_chatgpt",
+    "tag": "gpt55_codex_full_v1",
+    "tuning_n_per_task": 17,
+    "tuning_seed": 42,
+    "bootstrap_resamples": 10000
+  }
+}

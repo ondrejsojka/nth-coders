@@ -1,0 +1,240 @@
+\section{The Validation Protocol}
+\label{sec:protocol}
+
+The contribution of this paper is a protocol for validating a given
+LLM configuration as a coder on a specific political-text codebook.
+The protocol is intentionally conservative. It does not ask whether a
+model looks plausible in the abstract, nor whether it matches a metric
+chosen for convenience. It asks a narrower question: if this model,
+prompt, and codebook setup were treated as another coder on the task,
+where would it sit relative to the human reliability already accepted
+for that scheme?
+
+Three ingredients are required. First, there must be a human benchmark
+to compare against. Second, the researcher must reserve a development
+set on which to refine the operationalization of the codebook,
+including any task-specific addendum needed to make the written rules
+executable by the model. Third, the resulting configuration must be
+evaluated once on a held-out evaluation set and reported in a form
+that makes comparison across studies possible. We describe each in
+turn.
+
+\subsection{Establishing the human benchmark}
+\label{sec:protocol-benchmark}
+
+The benchmark for LLM coding should be the same benchmark used for
+human coding: agreement against gold, measured on the same label
+space, with the same reliability statistic where possible. The point
+of the exercise is not to invent a separate standard for machines but
+to place the machine-coded setup inside the existing distribution of
+coder performance.
+
+For single-label tasks, the default statistic is Cohen's $\kappa$
+against gold. This follows the logic of the claim being made. If the
+researcher wishes to say that an LLM performs like another coder, the
+relevant comparison is not an association measure, nor a downstream
+correlation, but the same chance-corrected agreement quantity used to
+assess whether a human coder is reliable enough to join the coding
+team. For multi-label tasks, compute per-label $\kappa$ against gold
+and report the macro-average, noting the exact variant used.
+
+The preferred benchmark is a \emph{distribution} of human coder
+performance. If per-coder labels are available, the same calibration or
+reliability set used for humans should be scored for the LLM, and the
+LLM's $\kappa$ against gold should be situated within the empirical
+distribution of human coders' $\kappa$-against-gold values. We refer to
+this as \emph{Tier A}. Tier A includes three common cases: a released
+multi-coder reliability study, a published double-coded subset, or new
+in-study human coding commissioned for the validation.
+
+Where only an aggregate human agreement statistic is available, the
+LLM should be compared against that statistic and the asymmetry should
+be stated explicitly. We refer to this as \emph{Tier B}. Tier B is
+weaker because it does not permit placement within a human
+distribution: one cannot tell whether the model matches the median
+human, the weakest human, or no individual human at all. It still
+permits a constrained comparison, provided the metric is matched as
+closely as the published study allows.
+
+Where adjudicated gold labels exist but no human agreement statistic is
+published, report the LLM's $\kappa$ against gold and note that no
+human benchmark is available. In that case the protocol supports a
+reliability estimate but not a human-parity claim.
+
+Two rules follow from this logic.
+
+First, the label space must align. The LLM must be evaluated on the
+same label granularity on which the human benchmark was measured, or
+the transformation between the two must be documented. If a codebook
+contains fine-grained sub-labels but the released human benchmark is at
+the parent-label level, that mismatch is itself part of the task and
+must be handled transparently rather than ignored.
+
+Second, a weaker benchmark may not be chosen for convenience if a
+stronger one is available or can be produced at reasonable cost. If
+per-coder human labels exist, the study should use Tier A rather than
+downshifting to a single published aggregate number. The protocol is
+about commensurability with human coding practice, and that requires
+using the richest available human comparison.
+
+\subsection{Development and evaluation}
+\label{sec:protocol-development}
+
+The gold-labeled items used for validation must be split into a
+development set and an evaluation set. The development set is the only
+place where the researcher may iterate on the model configuration:
+model family, provider, inference settings, prompt wording, few-shot
+examples, codebook restructuring, and any short codebook addendum that
+clarifies how the published scheme should be operationalized. The
+evaluation set is reserved for the final score and is not used for
+hillclimbing.
+
+This split matters because LLM coding nearly always involves a layer of
+operational decisions that sits between the published codebook and the
+final label outputs. In human content analysis that layer is usually
+absorbed into coder training, reconciliation meetings, and informal
+precedent. With an LLM, the same layer appears as prompt text,
+formatting rules, and short disambiguation notes. Treating that work as
+part of development rather than pretending it does not exist makes the
+evaluation more honest, not less.
+
+The development objective is not to maximize a number by unrestricted
+tuning. It is to diagnose predictable failure modes and address them in
+the smallest defensible way. Across the datasets examined in this paper,
+four failure modes recur.
+
+\begin{enumerate}
+  \item \textbf{Granularity mismatch.} The model predicts a label at a
+  different level of abstraction than the released benchmark. This
+  appears when a codebook exposes fine-grained subcategories but the
+  scored task is at a coarser parent-label level.
+  \item \textbf{Keyword anchoring.} The model overweights a surface cue
+  that appears in a label name or canonical example and ignores the
+  deeper decision rule in the codebook.
+  \item \textbf{Default-bin overuse.} The model backs off to the most
+  generic, lowest-commitment category whenever the evidence is weak,
+  even when the coding convention expects a more specific label.
+  \item \textbf{Genuine ambiguity.} The text and the codebook jointly
+  underdetermine the answer; the same items are difficult for trained
+  human coders as well.
+\end{enumerate}
+
+The purpose of development is to identify which of these is limiting
+performance on the task at hand and to respond proportionally. Often a
+brief convention-specific note is enough: ``output the parent label,''
+``treat \textsc{OTHER} as a true last resort,'' or ``prefer the policy
+purpose over the surface topic.'' Long generic instruction blocks are
+usually less helpful than short notes targeted at the dominant failure
+mode.
+
+The held-out evaluation should then be run once with the frozen
+configuration. The primary result is Cohen's $\kappa$ against gold on
+the evaluation set, with 95\% confidence intervals. The protocol also
+requires enough diagnostic information to make the number interpretable:
+at minimum, per-category recall for the worst-performing categories and
+the dominant confusions in the error distribution.
+
+Two additional requirements follow from our replication results.
+
+First, development and evaluation should be separated \emph{before} the
+first LLM call whenever possible. Excluding tuned items from the final
+score after the fact is better than nothing, but it is not equivalent
+to a clean pre-split.
+
+Second, small development samples can materially overstate full-scale
+performance on long-tailed multi-class schemes. In our CAP replication,
+the best 100-item tuning sample produced $\kappa=0.743$, while the same
+general setup fell to $\kappa=0.583$ on 11{,}203 held-out items once
+rare but consequential confusions appeared at scale. For codebooks with
+many categories, the development set should therefore be large enough
+to expose non-trivial categories and their boundaries; otherwise the
+evaluation set will reveal failure modes the hillclimb never saw.
+
+\subsection{Reporting checklist}
+\label{sec:protocol-checklist}
+
+The protocol is only useful if studies report enough detail to be
+compared. Figure~\ref{fig_checklist} specifies the minimum disclosure
+standard for an LLM-coding validation. The logic is simple: enough
+configuration detail to rerun the setup, enough results detail to place
+it against human performance, and enough intervention detail to make
+clear what the researcher changed between the published codebook and the
+final coding instructions.
+
+\begin{figure}[hbt!]
+\begin{tcolorbox}[
+  colback=black!5,
+  colframe=black!5,
+  boxrule=0pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+]
+
+{\large\textbf{Reporting checklist}}
+
+\smallskip
+
+\textbf{Configuration}
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item Exact model identifier, including version string.
+  \item Provider or deployment path, if relevant to reproducibility.
+  \item Inference parameters: temperature, reasoning setting if
+    applicable, and any non-default decoding options.
+  \item Codebook source: used as published or restructured; if
+    restructured, document the changes.
+  \item Label granularity used at evaluation, and its relation to the
+    human benchmark.
+  \item Full text of model instructions: system prompt, task prompt,
+    few-shot examples if any, and output-format constraints.
+  \item At least two models spanning commercial-frontier and
+    open-weights categories, or explicit justification for deviation.
+\end{itemize}
+
+\textbf{Results}
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item Cohen's $\kappa$ against gold on the held-out evaluation set,
+    with 95\% confidence intervals.
+  \item For multi-label tasks, macro-averaged per-label $\kappa$, with
+    the variant noted.
+  \item Per-category recall for the five worst-performing categories,
+    or all categories if fewer than five exist.
+  \item Human benchmark comparison following
+    Section~\ref{sec:protocol-benchmark}: placement within the
+    per-coder distribution (Tier A), comparison to an aggregate human
+    statistic (Tier B), or explicit note of the benchmark's absence.
+  \item Prompt sensitivity: results for at least two prompt
+    formulations, plus the inter-variant $\kappa$ between them.
+\end{itemize}
+
+\textbf{Interventions and deviations}
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item Full text of the codebook addendum used to produce the reported
+    results.
+  \item Number of development iterations run before scoring the
+    evaluation set.
+  \item Any deviations from this protocol, with justification.
+\end{itemize}
+
+\end{tcolorbox}
+\caption{Reporting checklist for LLM-coding validations.}
+\label{fig_checklist}
+\end{figure}
+
+The codebook-addendum requirement warrants special emphasis. In
+traditional human coding, the operational decisions that bridge the
+published codebook and actual labeling practice --- which criterion
+dominates when two seem applicable, which cues to ignore, how to treat
+edge cases, what counts as a residual category --- are typically
+transmitted through coder training and are rarely visible in the final
+article. LLM coding makes this layer textual. Requiring publication of
+the addendum does not impose an alien burden on the method; it exposes
+a part of coding practice that has always existed but has usually
+remained implicit.
+
+Taken together, these rules define a narrow claim and make it auditable.
+An LLM-coding study that follows the protocol can say, in a way that is
+commensurable across papers, where a particular model configuration
+falls relative to human coders on a particular scheme, how sensitive
+that result is to small operational choices, and which failure modes
+remain after development. That is the evidentiary standard needed if
+LLMs are to be used as coders rather than as uncalibrated assistants.

@@ -1,0 +1,211 @@
+{
+  "sample_indices": [
+    63,
+    226,
+    301,
+    591,
+    667,
+    742,
+    743,
+    843,
+    927,
+    939,
+    1062,
+    1076,
+    1372,
+    1374,
+    1498,
+    1667
+  ],
+  "leak_sample": [
+    1076,
+    939,
+    1498,
+    743,
+    843,
+    742,
+    301,
+    1374
+  ],
+  "purpose_sample": [
+    1372,
+    1667,
+    667,
+    226,
+    63,
+    591,
+    927,
+    1062
+  ],
+  "base_f1_all": 0.09375,
+  "base_f1_remap_all": 0.3958333333333333,
+  "guid_f1_all": 0.14583333333333331,
+  "base_f1_leak": 0.1875,
+  "base_f1_leak_remap": 0.75,
+  "guid_f1_leak": 0.29166666666666663,
+  "base_f1_purpose": 0.0,
+  "base_f1_purpose_remap": 0.0,
+  "guid_f1_purpose": 0.0,
+  "rows": [
+    {
+      "idx": 63,
+      "kind": "purpose",
+      "gold": "EQUALITY_POSITIVE",
+      "base_raw": "LAW_AND_ORDER_NEGATIVE",
+      "base_pred": "NA",
+      "base_pred_remap": "NA",
+      "guid_raw": "LAW_AND_ORDER_NEGATIVE",
+      "guid_pred": "NA"
+    },
+    {
+      "idx": 226,
+      "kind": "purpose",
+      "gold": "EQUALITY_POSITIVE",
+      "base_raw": "GENERAL_CRISIS",
+      "base_pred": "NA",
+      "base_pred_remap": "NA",
+      "guid_raw": "WELFARE_POSITIVE",
+      "guid_pred": "WELFARE_POSITIVE"
+    },
+    {
+      "idx": 301,
+      "kind": "leak",
+      "gold": "DEMOCRACY",
+      "base_raw": "DEMOCRACY:_GENERAL_POSITIVE",
+      "base_pred": "NA",
+      "base_pred_remap": "NA",
+      "guid_raw": "DEMOCRACY:_GENERAL_POSITIVE",
+      "guid_pred": "NA"
+    },
+    {
+      "idx": 591,
+      "kind": "purpose",
+      "gold": "EQUALITY_POSITIVE",
+      "base_raw": "EDUCATION_POSITIVE",
+      "base_pred": "EDUCATION_POSITIVE",
+      "base_pred_remap": "EDUCATION_POSITIVE",
+      "guid_raw": "EDUCATION_POSITIVE",
+      "guid_pred": "EDUCATION_POSITIVE"
+    },
+    {
+      "idx": 667,
+      "kind": "purpose",
+      "gold": "POLITICAL_AUTHORITY",
+      "base_raw": "ECONOMIC_PLANNING",
+      "base_pred": "ECONOMIC_PLANNING",
+      "base_pred_remap": "ECONOMIC_PLANNING",
+      "guid_raw": "ECONOMIC_PLANNING",
+      "guid_pred": "ECONOMIC_PLANNING"
+    },
+    {
+      "idx": 742,
+      "kind": "leak",
+      "gold": "FREEDOM_AND_HUMAN_RIGHTS",
+      "base_raw": "HUMAN_RIGHTS",
+      "base_pred": "NA",
+      "base_pred_remap": "FREEDOM_AND_HUMAN_RIGHTS",
+      "guid_raw": "FREEDOM_AND_HUMAN_RIGHTS",
+      "guid_pred": "FREEDOM_AND_HUMAN_RIGHTS"
+    },
+    {
+      "idx": 743,
+      "kind": "leak",
+      "gold": "AGRICULTURE_POSITIVE",
+      "base_raw": "AGRICULTURE_AND_FARMERS_POSITIVE",
+      "base_pred": "NA",
+      "base_pred_remap": "AGRICULTURE_POSITIVE",
+      "guid_raw": "AGRICULTURE",
+      "guid_pred": "NA"
+    },
+    {
+      "idx": 843,
+      "kind": "leak",
+      "gold": "DEMOCRACY",
+      "base_raw": "POLITICAL_CORRUPTION",
+      "base_pred": "POLITICAL_CORRUPTION",
+      "base_pred_remap": "POLITICAL_CORRUPTION",
+      "guid_raw": "DEMOCRACY:_GENERAL_POSITIVE",
+      "guid_pred": "NA"
+    },
+    {
+      "idx": 927,
+      "kind": "purpose",
+      "gold": "NON-ECONOMIC_DEMOGRAPHIC_GROUPS",
+      "base_raw": "INCENTIVES",
+      "base_pred": "INCENTIVES",
+      "base_pred_remap": "INCENTIVES",
+      "guid_raw": "FREE_MARKET_ECONOMY",
+      "guid_pred": "FREE_MARKET_ECONOMY"
+    },
+    {
+      "idx": 939,
+      "kind": "leak",
+      "gold": "AGRICULTURE_POSITIVE",
+      "base_raw": "AGRICULTURE_POSITIVE",
+      "base_pred": "AGRICULTURE_POSITIVE",
+      "base_pred_remap": "AGRICULTURE_POSITIVE",
+      "guid_raw": "AGRICULTURE_AND_FARMERS_POSITIVE",
+      "guid_pred": "NA"
+    },
+    {
+      "idx": 1062,
+      "kind": "purpose",
+      "gold": "EQUALITY_POSITIVE",
+      "base_raw": "WELFARE_POSITIVE",
+      "base_pred": "WELFARE_POSITIVE",
+      "base_pred_remap": "WELFARE_POSITIVE",
+      "guid_raw": "WELFARE_POSITIVE",
+      "guid_pred": "WELFARE_POSITIVE"
+    },
+    {
+      "idx": 1076,
+      "kind": "leak",
+      "gold": "AGRICULTURE_POSITIVE",
+      "base_raw": "AGRICULTURE_AND_FARMERS_POSITIVE",
+      "base_pred": "NA",
+      "base_pred_remap": "AGRICULTURE_POSITIVE",
+      "guid_raw": "AGRICULTURE_AND_FARMERS_POSITIVE",
+      "guid_pred": "NA"
+    },
+    {
+      "idx": 1372,
+      "kind": "purpose",
+      "gold": "DEMOCRACY",
+      "base_raw": "GOV-ADMIN_EFFICIENCY",
+      "base_pred": "GOV-ADMIN_EFFICIENCY",
+      "base_pred_remap": "GOV-ADMIN_EFFICIENCY",
+      "guid_raw": "POLITICAL_AUTHORITY",
+      "guid_pred": "POLITICAL_AUTHORITY"
+    },
+    {
+      "idx": 1374,
+      "kind": "leak",
+      "gold": "POLITICAL_AUTHORITY",
+      "base_raw": "POLITICAL_AUTHORITY_PARTY_COMPETENCE",
+      "base_pred": "NA",
+      "base_pred_remap": "POLITICAL_AUTHORITY",
+      "guid_raw": "POLITICAL_AUTHORITY",
+      "guid_pred": "POLITICAL_AUTHORITY"
+    },
+    {
+      "idx": 1498,
+      "kind": "leak",
+      "gold": "FREEDOM_AND_HUMAN_RIGHTS",
+      "base_raw": "HUMAN_RIGHTS",
+      "base_pred": "NA",
+      "base_pred_remap": "FREEDOM_AND_HUMAN_RIGHTS",
+      "guid_raw": "FREEDOM",
+      "guid_pred": "NA"
+    },
+    {
+      "idx": 1667,
+      "kind": "purpose",
+      "gold": "DEMOCRACY",
+      "base_raw": "DECENTRALISATION",
+      "base_pred": "DECENTRALISATION",
+      "base_pred_remap": "DECENTRALISATION",
+      "guid_raw": "DECENTRALISATION",
+      "guid_pred": "DECENTRALISATION"
+    }
+  ]
+}

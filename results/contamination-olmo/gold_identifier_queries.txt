@@ -1,0 +1,33 @@
+# Benchmark identifiers and dataset-artifact strings
+ChatGPT outperforms crowd workers for text-annotation tasks
+Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts
+doi:10.7910/DVN/PQYF6M
+doi:10.7910/DVN/NUWHQP
+doi:10.7910/DVN/W8VGJF
+ccc_text_merged.jsonl
+ccc_dev.csv
+ccc_train.csv
+ccc_test.csv
+bfrs_dev.csv
+bfrs_train.csv
+bfrs_test.csv
+manifestos_dev.csv
+manifestos_train.csv
+manifestos_test.csv
+PK_Political_Violence_Codesheet_V10
+codebook_categories_MPDS2020a.csv
+parties_long_MPDataset_MPDS2024a.csv
+181210_201405.csv
+181411_201405.csv
+181420_200904.csv
+181980_201905.csv
+51421_199705.csv
+51421_201505.csv
+51901_201505.csv
+53110_201102.csv
+53110_201602.csv
+53951_201602.csv
+62420_201510.csv
+62623_201510.csv
+63320_201008.csv
+64951_198407.csv

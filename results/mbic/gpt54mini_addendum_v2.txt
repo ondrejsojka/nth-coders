@@ -1,0 +1,27 @@
+Operational addendum from development iterations v0-v1:
+
+1. Keep the v1 conservative threshold. The dominant error is still
+   Non-biased -> Biased, so do not treat every evaluative-sounding word as
+   decisive.
+
+2. MBIC majority labels often permit ordinary journalistic narration around
+   conflict. Sentences about allegations, criticism, court filings, policy
+   disputes, votes, activists, violence, harassment, climate policy, abortion
+   restrictions, immigration, or student loans can be Non-biased when the
+   sentence mainly reports the event or position.
+
+3. Treat attributed criticism as Non-biased unless the reporter adds separate
+   slant. Examples of attribution cues include "reported that", "according to",
+   "released a report", "criticized", "accused", "opponents say", "promised",
+   "proposed", and similar reporting verbs.
+
+4. Use Biased when the narrator's own language clearly pushes a judgment, not
+   merely when a sentence contains conflict. Stronger signals include pejorative
+   labels, ridicule, moral condemnation, sensational metaphors, and claims that
+   an actor is lying, covering up, abusing, destroying, killing, or acting from
+   corrupt motives, when those are asserted in the narrator's voice.
+
+5. If there is exactly one mild loaded word but the sentence is otherwise a
+   factual description, prefer Non-biased. If there are multiple loaded cues or
+   the sentence's main point is evaluative rather than descriptive, choose
+   Biased.

@@ -1,0 +1,1 @@
+Respond with ONLY the category label. Do not explain your reasoning.

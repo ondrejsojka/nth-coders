@@ -1,0 +1,20 @@
+Use OTHER only when the event genuinely does not fit any specific category — e.g.,
+unexploded ordnance injuries, or when the source and nature of violence is truly
+unknowable. Never use OTHER for targeted killings, bombings, or attacks.
+
+ASSASSINATION is broader than political killing. Any targeted killing of a specific
+person by a non-state actor is ASSASSINATION — this includes honor killings, revenge
+killings, feuds, personal disputes, and killings where a body is found with bullet
+wounds or marks of violence. Even when the motive is personal (family honor, land
+dispute, old enmity), if someone was specifically targeted and killed, use ASSASSINATION.
+
+When a bomb, IED, landmine, or hand grenade targets civilians, public spaces, or
+infrastructure (including failed/defused attacks), classify as TERRORISM. Bombs or
+mines on roads that kill civilians are TERRORISM even if near a security area.
+Attacks on political party workers or offices (indiscriminate firing on a party
+gathering) are TERRORISM, not ASSASSINATION, because the target is a group.
+
+Use GUERILLA_ATTACK_ON_GOV_FORCES only when the primary target is clearly a military,
+police, or paramilitary unit — not when civilians or mixed groups are hit.
+
+When in doubt between two specific labels, pick the more specific one — not OTHER.

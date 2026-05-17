@@ -1,0 +1,576 @@
+{
+  "per_task": {
+    "relevance": {
+      "n_full": 2383,
+      "n_eval": 2366,
+      "n_tuning": 17,
+      "kappa_eval": 0.5965214419153559,
+      "kappa_eval_ci": [
+        0.5644112588238483,
+        0.6278012498937151
+      ],
+      "kappa_full": 0.5984453869482944,
+      "kappa_full_ci": [
+        0.5670216692214525,
+        0.6300986721857645
+      ],
+      "acc_eval": 0.8034657650042265,
+      "f1_macro_eval": 0.5302690563250425,
+      "f1_weighted_eval": 0.7990670603603823,
+      "legal_rate": 0.9962232480067142,
+      "worst5_recall": [
+        [
+          "relevant",
+          0.6392988929889298,
+          1084
+        ],
+        [
+          "irrelevant",
+          0.9422776911076443,
+          1282
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "relevant",
+            "irrelevant"
+          ],
+          389
+        ],
+        [
+          [
+            "irrelevant",
+            "relevant"
+          ],
+          67
+        ],
+        [
+          [
+            "irrelevant",
+            "UNPARSED"
+          ],
+          7
+        ],
+        [
+          [
+            "relevant",
+            "UNPARSED"
+          ],
+          2
+        ]
+      ],
+      "support": {
+        "relevant": 1084,
+        "irrelevant": 1282
+      }
+    },
+    "problem_solution": {
+      "n_full": 1091,
+      "n_eval": 1074,
+      "n_tuning": 17,
+      "kappa_eval": 0.3918655899207918,
+      "kappa_eval_ci": [
+        0.3495564232475579,
+        0.43407136388282835
+      ],
+      "kappa_full": 0.3883658674844114,
+      "kappa_full_ci": [
+        0.3451039728998618,
+        0.4304043889057772
+      ],
+      "acc_eval": 0.5912476722532588,
+      "f1_macro_eval": 0.6013246655853411,
+      "f1_weighted_eval": 0.6037948270789891,
+      "legal_rate": 1.0,
+      "worst5_recall": [
+        [
+          "solution",
+          0.5405405405405406,
+          370
+        ],
+        [
+          "problem",
+          0.5603217158176944,
+          373
+        ],
+        [
+          "neutral",
+          0.6827794561933535,
+          331
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "problem",
+            "neutral"
+          ],
+          163
+        ],
+        [
+          [
+            "solution",
+            "neutral"
+          ],
+          130
+        ],
+        [
+          [
+            "neutral",
+            "problem"
+          ],
+          97
+        ],
+        [
+          [
+            "solution",
+            "problem"
+          ],
+          40
+        ],
+        [
+          [
+            "neutral",
+            "solution"
+          ],
+          8
+        ]
+      ],
+      "support": {
+        "neutral": 331,
+        "solution": 370,
+        "problem": 373
+      }
+    },
+    "topics": {
+      "n_full": 611,
+      "n_eval": 594,
+      "n_tuning": 17,
+      "kappa_eval": 0.7412022456524716,
+      "kappa_eval_ci": [
+        0.699759895097543,
+        0.7801566739654264
+      ],
+      "kappa_full": 0.746195837464388,
+      "kappa_full_ci": [
+        0.7075779187526079,
+        0.7848531474078719
+      ],
+      "acc_eval": 0.8232323232323232,
+      "f1_macro_eval": 0.5773460854505729,
+      "f1_weighted_eval": 0.8500291525261509,
+      "legal_rate": 1.0,
+      "worst5_recall": [
+        [
+          "TWITTER SUPPORT",
+          0.3333333333333333,
+          6
+        ],
+        [
+          "COMPLAINTS",
+          0.35714285714285715,
+          98
+        ],
+        [
+          "PLATFORM POLICIES",
+          0.6122448979591837,
+          49
+        ],
+        [
+          "TRUMP BAN",
+          0.9166666666666666,
+          156
+        ],
+        [
+          "SECTION 230",
+          0.9789473684210527,
+          285
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "COMPLAINTS",
+            "OTHER"
+          ],
+          38
+        ],
+        [
+          [
+            "COMPLAINTS",
+            "PLATFORM POLICIES"
+          ],
+          16
+        ],
+        [
+          [
+            "PLATFORM POLICIES",
+            "OTHER"
+          ],
+          14
+        ],
+        [
+          [
+            "TRUMP BAN",
+            "COMPLAINTS"
+          ],
+          6
+        ],
+        [
+          [
+            "TRUMP BAN",
+            "OTHER"
+          ],
+          5
+        ]
+      ],
+      "support": {
+        "TRUMP BAN": 156,
+        "SECTION 230": 285,
+        "PLATFORM POLICIES": 49,
+        "COMPLAINTS": 98,
+        "TWITTER SUPPORT": 6
+      }
+    },
+    "frames_contentmod": {
+      "n_full": 311,
+      "n_eval": 294,
+      "n_tuning": 17,
+      "kappa_eval": 0.2447807201905564,
+      "kappa_eval_ci": [
+        0.18250492039256566,
+        0.30794108690979194
+      ],
+      "kappa_full": 0.25016375621925213,
+      "kappa_full_ci": [
+        0.18939512433375635,
+        0.3133842401448925
+      ],
+      "acc_eval": 0.4387755102040816,
+      "f1_macro_eval": 0.14897261921461707,
+      "f1_weighted_eval": 0.5014090676013435,
+      "legal_rate": 1.0,
+      "worst5_recall": [
+        [
+          "OTHER",
+          0.0,
+          4
+        ],
+        [
+          "SECURITY AND DEFENSE",
+          0.0,
+          4
+        ],
+        [
+          "ECONOMY",
+          0.0,
+          2
+        ],
+        [
+          "EXTERNAL REGULATION AND REPUTATION",
+          0.0,
+          1
+        ],
+        [
+          "MORALITY",
+          0.25,
+          4
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "POLITICAL"
+          ],
+          43
+        ],
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "LAW AND ORDER, CRIME AND JUSTICE"
+          ],
+          36
+        ],
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "CONSTITUTIONALITY AND JURISPRUDENCE"
+          ],
+          14
+        ],
+        [
+          [
+            "FAIRNESS AND EQUALITY",
+            "POLITICAL"
+          ],
+          5
+        ],
+        [
+          [
+            "FAIRNESS AND EQUALITY",
+            "OTHER"
+          ],
+          5
+        ]
+      ],
+      "support": {
+        "LAW AND ORDER, CRIME AND JUSTICE": 11,
+        "CONSTITUTIONALITY AND JURISPRUDENCE": 18,
+        "MORALITY": 4,
+        "POLICY PRESCRIPTION AND EVALUATION": 195,
+        "FAIRNESS AND EQUALITY": 35,
+        "POLITICAL": 20,
+        "SECURITY AND DEFENSE": 4,
+        "ECONOMY": 2,
+        "EXTERNAL REGULATION AND REPUTATION": 1,
+        "OTHER": 4
+      }
+    },
+    "frames_congress": {
+      "n_full": 1405,
+      "n_eval": 1388,
+      "n_tuning": 17,
+      "kappa_eval": 0.35527761364895305,
+      "kappa_eval_ci": [
+        0.3268777143888013,
+        0.38323355625635325
+      ],
+      "kappa_full": 0.3558868038655689,
+      "kappa_full_ci": [
+        0.3278942580415522,
+        0.3821630363300859
+      ],
+      "acc_eval": 0.420028818443804,
+      "f1_macro_eval": 0.35038368986714236,
+      "f1_weighted_eval": 0.4297811474408448,
+      "legal_rate": 1.0,
+      "worst5_recall": [
+        [
+          "PUBLIC OPINION",
+          0.0,
+          7
+        ],
+        [
+          "OTHER",
+          0.14534883720930233,
+          172
+        ],
+        [
+          "QUALITY OF LIFE",
+          0.21212121212121213,
+          33
+        ],
+        [
+          "MORALITY",
+          0.2608695652173913,
+          92
+        ],
+        [
+          "EXTERNAL REGULATION AND REPUTATION",
+          0.3088235294117647,
+          68
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "POLITICAL"
+          ],
+          76
+        ],
+        [
+          [
+            "OTHER",
+            "POLITICAL"
+          ],
+          36
+        ],
+        [
+          [
+            "ECONOMY",
+            "POLICY PRESCRIPTION AND EVALUATION"
+          ],
+          28
+        ],
+        [
+          [
+            "POLICY PRESCRIPTION AND EVALUATION",
+            "ECONOMY"
+          ],
+          26
+        ],
+        [
+          [
+            "MORALITY",
+            "POLITICAL"
+          ],
+          25
+        ]
+      ],
+      "support": {
+        "FAIRNESS AND EQUALITY": 49,
+        "QUALITY OF LIFE": 33,
+        "POLICY PRESCRIPTION AND EVALUATION": 326,
+        "SECURITY AND DEFENSE": 93,
+        "HEALTH AND SAFETY": 213,
+        "ECONOMY": 158,
+        "CONSTITUTIONALITY AND JURISPRUDENCE": 22,
+        "POLITICAL": 92,
+        "OTHER": 172,
+        "CAPACITY AND RESOURCES": 20,
+        "MORALITY": 92,
+        "LAW AND ORDER, CRIME AND JUSTICE": 33,
+        "EXTERNAL REGULATION AND REPUTATION": 68,
+        "PUBLIC OPINION": 7,
+        "CULTURAL IDENTITY": 10
+      }
+    },
+    "stance": {
+      "n_full": 790,
+      "n_eval": 773,
+      "n_tuning": 17,
+      "kappa_eval": 0.498870918712351,
+      "kappa_eval_ci": [
+        0.44034299474218275,
+        0.5549368908220689
+      ],
+      "kappa_full": 0.5034319175746794,
+      "kappa_full_ci": [
+        0.4456428048351155,
+        0.5585255406920436
+      ],
+      "acc_eval": 0.7296248382923674,
+      "f1_macro_eval": 0.6278891412395905,
+      "f1_weighted_eval": 0.7311204750126178,
+      "legal_rate": 1.0,
+      "worst5_recall": [
+        [
+          "positive",
+          0.42857142857142855,
+          35
+        ],
+        [
+          "negative",
+          0.7253086419753086,
+          324
+        ],
+        [
+          "neutral",
+          0.7584541062801933,
+          414
+        ]
+      ],
+      "top_confusions": [
+        [
+          [
+            "neutral",
+            "negative"
+          ],
+          85
+        ],
+        [
+          [
+            "negative",
+            "neutral"
+          ],
+          78
+        ],
+        [
+          [
+            "neutral",
+            "positive"
+          ],
+          15
+        ],
+        [
+          [
+            "positive",
+            "neutral"
+          ],
+          14
+        ],
+        [
+          [
+            "negative",
+            "positive"
+          ],
+          11
+        ]
+      ],
+      "support": {
+        "negative": 324,
+        "positive": 35,
+        "neutral": 414
+      }
+    }
+  },
+  "prompt_sensitivity": [
+    {
+      "task": "relevance",
+      "variant_a": "v6_stable",
+      "variant_b": "v2_avoid_generic",
+      "n": 17,
+      "kappa_a": 0.8759124087591241,
+      "kappa_b": 0.8759124087591241,
+      "kappa_inter": 1.0
+    },
+    {
+      "task": "problem_solution",
+      "variant_a": "v6_stable",
+      "variant_b": "v2_avoid_generic",
+      "n": 17,
+      "kappa_a": 0.405,
+      "kappa_b": 0.06422018348623859,
+      "kappa_inter": 0.5142857142857142
+    },
+    {
+      "task": "topics",
+      "variant_a": "v6_stable",
+      "variant_b": "v2_avoid_generic",
+      "n": 17,
+      "kappa_a": 0.7487684729064039,
+      "kappa_b": 0.8282828282828283,
+      "kappa_inter": 0.7462686567164178
+    },
+    {
+      "task": "frames_contentmod",
+      "variant_a": "v6_stable",
+      "variant_b": "v2_avoid_generic",
+      "n": 17,
+      "kappa_a": 0.22018348623853212,
+      "kappa_b": 0.20930232558139528,
+      "kappa_inter": 0.30327868852459017
+    },
+    {
+      "task": "frames_congress",
+      "variant_a": "v6_stable",
+      "variant_b": "v2_avoid_generic",
+      "n": 17,
+      "kappa_a": 0.40697674418604646,
+      "kappa_b": 0.20930232558139528,
+      "kappa_inter": 0.4426229508196722
+    },
+    {
+      "task": "stance",
+      "variant_a": "v6_stable",
+      "variant_b": "v2_avoid_generic",
+      "n": 17,
+      "kappa_a": 0.4817073170731707,
+      "kappa_b": 0.4817073170731707,
+      "kappa_inter": 0.7605633802816901
+    }
+  ],
+  "config": {
+    "model": "allenai/olmo-3.1-32b-instruct",
+    "backend": "openrouter",
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "max_tokens": 32768,
+    "tuning_n_per_task": 17,
+    "tuning_seed": 42,
+    "bootstrap_resamples": 10000
+  }
+}

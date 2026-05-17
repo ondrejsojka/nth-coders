@@ -1,0 +1,6 @@
+KEY CODING CONVENTIONS:
+- Stories about foreign countries are coded 19 (International Affairs) unless the story is specifically about U.S. military operations (16) or U.S. trade policy (18). Foreign elections, foreign crime, foreign environmental issues, and foreign health crises are all 19.
+- Code 16 (Defense) requires U.S. military, defense policy, or arms control as the primary focus. School shootings and domestic violence are 12 (Law/Crime), not 16.
+- Code 20 (Government Operations) covers U.S. elections, campaigns, nominations, political scandals, impeachment, and officials' personal matters when newsworthy due to their office.
+- Code 12 (Law/Crime) covers criminal acts, courts, prisons. Political investigations are 20.
+- Code 29 (Sports) covers athletes even when medical conditions are mentioned. Code 26 (Weather) covers heat waves and storms.

@@ -1,0 +1,254 @@
+{
+  "results": {
+    "gpt54mini_dev_v2": {
+      "n": 100,
+      "kappa": 0.5800000000000001,
+      "kappa_ci": [
+        0.42000000000000004,
+        0.7368474280361097
+      ],
+      "accuracy": 0.79,
+      "macro_f1": 0.7894736842105263,
+      "weighted_f1": 0.7894736842105263,
+      "legal_rate": 1.0,
+      "support": {
+        "Biased": 50,
+        "Non-biased": 50
+      },
+      "pred_distribution": {
+        "Biased": 55,
+        "Non-biased": 45
+      },
+      "recall": [
+        [
+          "Biased",
+          0.84,
+          50
+        ],
+        [
+          "Non-biased",
+          0.74,
+          50
+        ]
+      ],
+      "top_confusions": [
+        {
+          "gold": "Non-biased",
+          "pred": "Biased",
+          "count": 13,
+          "examples": [
+            {
+              "idx": 62,
+              "text": "The player vote ending Thursday at midnight\u2014a simple majority vote will determine the outcome of the NFL CBA\u2014is a monumental referendum for the next decade of the NFL.",
+              "topic": "sport",
+              "outlet": "msnbc",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 153,
+              "text": "Opposition to immunizations was once largely limited to online bullying, but now opponents are increasingly taking their harassment tactics into the real world: aggressively following legislators and doctors and, in some cases, using physical violence.",
+              "topic": "vaccines",
+              "outlet": "msnbc",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 490,
+              "text": "Meanwhile, lawmakers in several states \u2015 including Louisiana \u2015 are actively attempting to block abortions at six weeks of pregnancy, making the added wait time that comes with an admitting privileges law even more damaging to reproductive rights.",
+              "topic": "abortion",
+              "outlet": "huffpost",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 562,
+              "text": "On the heels of winning the female Ballon d\u2019Or award on Monday, Rapinoe demanded that male soccer stars speak up on her political causes.",
+              "topic": "sport",
+              "outlet": "breitbart",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 689,
+              "text": "But the elimination of air travel strikes particularly close to the homes of Sens. Kirsten Gillibrand, Cory Booker, Bernie Sanders, and Kamala Harris \u2013 all of whom extensively used air travel, including private jets \u2013 throughout the years in office.",
+              "topic": "environment",
+              "outlet": "fox-news",
+              "raw_answer": "ANSWER: Biased"
+            }
+          ]
+        },
+        {
+          "gold": "Biased",
+          "pred": "Non-biased",
+          "count": 8,
+          "examples": [
+            {
+              "idx": 200,
+              "text": "In October, Breitbart London reported that French police are allegedly actively assisting migrants to avoid detection by UK Border Force, telling them when and when not to attempt to cross the channel, according to a people smuggler.",
+              "topic": "immigration",
+              "outlet": "breitbart",
+              "raw_answer": "ANSWER: Non-biased"
+            },
+            {
+              "idx": 367,
+              "text": "The movement to ban or limit the use of natural gas in commercial and residential buildings opens a new front in the fight against climate change that could affect everything from heating systems in skyscrapers to stoves in suburban homes.",
+              "topic": "environment",
+              "outlet": "reuters",
+              "raw_answer": "ANSWER: Non-biased"
+            },
+            {
+              "idx": 454,
+              "text": "And while states like Massachusetts\u2014among others\u2014automatically cancel debt if a borrower dies or becomes disabled, New Jersey has chosen a different path, encouraging students to buy life insurance to cover their debt and take co-signers off the hook in the event of a tragedy",
+              "topic": "student-debt",
+              "outlet": "alternet",
+              "raw_answer": "ANSWER: Non-biased"
+            },
+            {
+              "idx": 694,
+              "text": "From wildfires in Australia and California to hurricanes and flooding in Florida, a variety of extreme events will become more severe and more common as climate change accelerates.",
+              "topic": "environment",
+              "outlet": "alternet",
+              "raw_answer": "ANSWER: Non-biased"
+            },
+            {
+              "idx": 837,
+              "text": "Those areas have been plagued for years by gun and gang-related violence, including Englewood and West Garfield Park.",
+              "topic": "gun-control",
+              "outlet": "federalist",
+              "raw_answer": "ANSWER: Non-biased"
+            }
+          ]
+        }
+      ],
+      "tag": "gpt54mini_dev_v2",
+      "model": "gpt-5.4-mini",
+      "model_tag": "gpt54mini",
+      "backend": "codex_chatgpt",
+      "backend_url": "https://chatgpt.com/backend-api/codex/responses",
+      "reasoning_effort": "",
+      "cache_path": "/home/agent/codebookss/mbic/cache_codex_chatgpt_mbic_gpt54mini_gpt54mini_dev_v2.jsonl",
+      "addendum_file": "mbic/gpt54mini_addendum_v2.txt",
+      "indices": [
+        17,
+        21,
+        35,
+        42,
+        62,
+        67,
+        80,
+        81,
+        88,
+        93,
+        97,
+        108,
+        121,
+        122,
+        130,
+        138,
+        143,
+        153,
+        156,
+        166,
+        170,
+        191,
+        200,
+        215,
+        222,
+        276,
+        283,
+        293,
+        299,
+        329,
+        336,
+        337,
+        339,
+        367,
+        378,
+        390,
+        416,
+        454,
+        466,
+        490,
+        501,
+        506,
+        544,
+        562,
+        621,
+        652,
+        671,
+        689,
+        694,
+        742,
+        756,
+        805,
+        815,
+        817,
+        823,
+        827,
+        828,
+        830,
+        835,
+        837,
+        840,
+        903,
+        909,
+        915,
+        928,
+        936,
+        941,
+        943,
+        951,
+        953,
+        1035,
+        1072,
+        1090,
+        1093,
+        1132,
+        1136,
+        1146,
+        1150,
+        1152,
+        1157,
+        1206,
+        1225,
+        1229,
+        1244,
+        1270,
+        1276,
+        1308,
+        1346,
+        1348,
+        1358,
+        1417,
+        1443,
+        1447,
+        1458,
+        1459,
+        1484,
+        1492,
+        1493,
+        1507,
+        1509
+      ]
+    }
+  },
+  "human_benchmark": {
+    "n_sentences": 1700,
+    "annotation_count_distribution": {
+      "11": 442,
+      "10": 1051,
+      "12": 180,
+      "9": 27
+    },
+    "label_prevalence": {
+      "Biased": 0.599212376933896,
+      "Non-biased": 0.4007876230661041
+    },
+    "fleiss_kappa_variable_n": 0.20493279188487304,
+    "mean_observed_agreement": 0.6181182412358883,
+    "chance_agreement": 0.519686191473747
+  },
+  "config": {
+    "dev_seed": 260515,
+    "dev_n": 100,
+    "bootstrap_resamples": 2000,
+    "zip_path": "/home/agent/codebookss/mbic/10547907.zip"
+  }
+}

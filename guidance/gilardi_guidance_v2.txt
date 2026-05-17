@@ -1,0 +1,4 @@
+Important notes:
+- When multiple categories seem applicable, choose the most specific and substantive one rather than a generic category like POLITICAL or OTHER.
+- POLITICAL should only be chosen when the text is primarily about political strategy, partisan maneuvering, or electoral considerations — not merely because it involves politicians or government.
+- After your reasoning, state your final answer on a new line in the format: ANSWER: [label]

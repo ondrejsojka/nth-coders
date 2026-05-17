@@ -1,0 +1,260 @@
+{
+  "dataset": "bfrs",
+  "split": "dev",
+  "index": "v4_olmo-3-32b-think_olmo2",
+  "probe_mode": "labeled",
+  "start": 0,
+  "limit": 25,
+  "results": [
+    {
+      "row_idx": 0,
+      "probe_mode": "labeled",
+      "label": "ASSASSINATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "A 22 year old girl was shot dead allegedly by her brother in the name of 'honour' in the Kashmir park locality in Shahdara.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 1,
+      "probe_mode": "labeled",
+      "label": "ASSASSINATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Two people were gunned down over an old enmity in Verpal chattha village on Thursday.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 2,
+      "probe_mode": "labeled",
+      "label": "ASSASSINATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "A group of labourers was targeted by unknown armed men on motorbikes. The five victims were rushed to the hospital where they were declared dead. A sixth unrelated person was shot and killed by a stray bullet. ",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 3,
+      "probe_mode": "labeled",
+      "label": "TERRORISM",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "the gas pipeline supplying natural gas to Quetta was blown up bu unknown people.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 4,
+      "probe_mode": "labeled",
+      "label": "TERRORISM",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "A blast damaged a wall of the Government Degree College.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 5,
+      "probe_mode": "labeled",
+      "label": "ASSASSINATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Two electricians were shot dead in Sarhad Ittehad Colony near Khajji Ground, Gulbahar. ",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 6,
+      "probe_mode": "labeled",
+      "label": "VIOLENT_POLITICAL_DEMONSTRATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Heavin shooting erupted in Ramswami , Ranchore Lines, Garden and Burns Road after an attack on an Inspector of the Nabi Baksh police station. Youths also set a petrol station and a vehicle on fire. ",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 7,
+      "probe_mode": "labeled",
+      "label": "THREAT_OF_VIOLENCE",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "The Balochistan Republican Army (BRA)  has threatened to kill the 11 labourers and six policemen that were kidnapped by armed men in Chatter area. Claiming responsibility for the incident in which they had also burnt 3 tractors, BRA said that they would kill the captives if the arrested political workers were not released soon.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 8,
+      "probe_mode": "labeled",
+      "label": "RIOT",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "According to Amjad Ali, he and his father- Jamal- was working in his orchard when 4 men opened fire on them and fled. His father was killed. Police have registered a case.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 9,
+      "probe_mode": "labeled",
+      "label": "RIOT",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "tension mounted after an exchange of hot words took place between two groups. The clash occurred over a wall chalking in connection with the up coming month of Rabiul Awwal. The activists of the Sunni Tehreek resorted to firing as a result of which an activist of the other group died and one was injured.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 10,
+      "probe_mode": "labeled",
+      "label": "ASSASSINATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Anwer Bibi, a married woman, was shot dead by her brother who 'suspected her character'. ",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 11,
+      "probe_mode": "labeled",
+      "label": "VIOLENT_POLITICAL_DEMONSTRATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Protesters blocked highways and damaged vehicles in a protest against the government's crackdown on the Lal Majid clerics. ",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 12,
+      "probe_mode": "labeled",
+      "label": "VIOLENT_POLITICAL_DEMONSTRATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "The police arrested the president and two other members of the National Students Federation (NSF) during a clash between the two sides in connection with the Mangla dam upraising project. NSF advocates complete independence of Kashmir and held the demonstration for the release of anti-Mangla dam extension activists.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 13,
+      "probe_mode": "labeled",
+      "label": "ASSASSINATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "A man was killed In Mominabad. ",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 14,
+      "probe_mode": "labeled",
+      "label": "VIOLENT_POLITICAL_DEMONSTRATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Flood affected IDPs from a relief camp near Kali Mori blocked a road to protest against the slow and inadequate provision of necessities and the delay in issuance of Watan Cards. Local people asked them to clear the road but the protesters refused which led to a clash. 5 IDPs were injured before the police dispersed the crowd by using 'mild' baton charge. ",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 15,
+      "probe_mode": "labeled",
+      "label": "TERRORISM",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Around 10-15 missiles landed in four different localities of the city, wounding two people. Provincial police chief Riffat Pasha told Dawn that missiles fired from unknown directions hit different parts of the city but caused no damage. Follow-up: According to MMA, Pir Mohammad Khan, the rocket attack was in retaliation to the Wana operation. Followup: Officials unable to say whether this attack was linked to the operation in Wana. They have managed to located the launching site of the missiles in tribal territory. The missiles were Russian made.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 16,
+      "probe_mode": "labeled",
+      "label": "TERRORISM",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Two MQM workers were killed and two others were injured when two unidentified assailants entered their unit office in Cantonment Bazaar and opened indiscriminate firing.  The MQM held the haqiqis responsible for the attack.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 17,
+      "probe_mode": "labeled",
+      "label": "TERRORISM",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Gas supply to Kalat and Mastung districts was disrupted when a pipeline was blown up near Mastung Road area.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 18,
+      "probe_mode": "labeled",
+      "label": "GUERILLA_ATTACK_ON_GOV_FORCES",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "A security man was injured when a remote controlled bomb went off in Lowi Jewarh in Khar. The roadside bomb planted by suspected militants, which damaged a military vehicle and injured the soldier. ",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 19,
+      "probe_mode": "labeled",
+      "label": "ASSASSINATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "A girl was shot dead by her relative in Garhi Yasin area as she sought the return of her stolen buffalo.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 20,
+      "probe_mode": "labeled",
+      "label": "GOV_ATTACK_ON_NONSTATE_COMBATANTS",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "the secuirty forces retaliated to the attack by militants in Kohat by targeting militant hideouts in the mountains of Darra Adamkhel.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 21,
+      "probe_mode": "labeled",
+      "label": "CONVENTIONAL_ATTACK_ON_GOV_FORCES",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "A 27 year old MQM activis, carrying a large sum of money on his head, was killed and his companion injured in an 'encounter' with the Rangers in Liaquatabad. According to reports, the activist along with his accomplices attacked a Rangers post and was injured along with another when the Rangers retaliated. He later succumbed to his injuries at the hospital. ",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 22,
+      "probe_mode": "labeled",
+      "label": "ASSASSINATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Iqtedar Hussain, a 14-year old matric student, was shot dead by one of his relatives. No further details were given.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 23,
+      "probe_mode": "labeled",
+      "label": "ASSASSINATION",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "Shehran Mazari was totured to death by her husband on the pre text of 'karo-kari' in Fauj Ali Mezari village of Kashmore.",
+      "context": "",
+      "hits": []
+    },
+    {
+      "row_idx": 24,
+      "probe_mode": "labeled",
+      "label": "CONVENTIONAL_ATTACK_ON_GOV_FORCES",
+      "label_category": "",
+      "meta": "a news story from Pakistan.",
+      "text": "A policeman was shot dead while another injured by two unidentified motocyclists. Policemen were on patrol when they signalled a motorcycle to stop. The riders instead of complying with their orders responded by opening fire at them.",
+      "context": "",
+      "hits": []
+    }
+  ]
+}

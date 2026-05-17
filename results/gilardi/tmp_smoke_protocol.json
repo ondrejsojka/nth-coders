@@ -1,0 +1,45 @@
+{
+  "per_task": {
+    "frames_contentmod": {
+      "cache_path": "/home/agent/codebookss/gilardi_results/cache_codex_chatgpt_frames_contentmod_smoke_gpt55_v2.jsonl",
+      "n_full": 1,
+      "n_eval": 1,
+      "n_tuning": 0,
+      "kappa_eval": NaN,
+      "kappa_eval_ci": [
+        NaN,
+        NaN
+      ],
+      "kappa_full": NaN,
+      "kappa_full_ci": [
+        NaN,
+        NaN
+      ],
+      "acc_eval": 1.0,
+      "f1_macro_eval": 1.0,
+      "f1_weighted_eval": 1.0,
+      "legal_rate": 1.0,
+      "worst5_recall": [
+        [
+          "CONSTITUTIONALITY AND JURISPRUDENCE",
+          1.0,
+          1
+        ]
+      ],
+      "top_confusions": [],
+      "support": {
+        "CONSTITUTIONALITY AND JURISPRUDENCE": 1
+      }
+    }
+  },
+  "prompt_sensitivity": [],
+  "config": {
+    "model": "gpt-5.5",
+    "backend": "codex_chatgpt",
+    "backend_tag": "codex_chatgpt",
+    "tag": "smoke_gpt55_v2",
+    "tuning_n_per_task": 17,
+    "tuning_seed": 42,
+    "bootstrap_resamples": 10000
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "per_task": {
+    "frames_contentmod": {
+      "task": "frames_contentmod",
+      "cache_path": "/home/agent/codebookss/gilardi_results/cache_codex_chatgpt_frames_contentmod_gpt55_adddev_v4.jsonl",
+      "n": 50,
+      "kappa": 0.577345731191885,
+      "kappa_ci": [
+        0.3307839388145316,
+        0.7809190411517952
+      ],
+      "accuracy": 0.8,
+      "f1_macro": 0.6323232323232323,
+      "f1_weighted": 0.815111111111111,
+      "legal_rate": 1.0,
+      "support": {
+        "CONSTITUTIONALITY AND JURISPRUDENCE": 2,
+        "MORALITY": 1,
+        "POLICY PRESCRIPTION AND EVALUATION": 37,
+        "ECONOMY": 1,
+        "EXTERNAL REGULATION AND REPUTATION": 1,
+        "SECURITY AND DEFENSE": 1,
+        "LAW AND ORDER, CRIME AND JUSTICE": 1,
+        "FAIRNESS AND EQUALITY": 2,
+        "POLITICAL": 3,
+        "OTHER": 1
+      },
+      "pred_distribution": {
+        "CONSTITUTIONALITY AND JURISPRUDENCE": 1,
+        "MORALITY": 1,
+        "POLICY PRESCRIPTION AND EVALUATION": 35,
+        "ECONOMY": 1,
+        "EXTERNAL REGULATION AND REPUTATION": 1,
+        "SECURITY AND DEFENSE": 1,
+        "POLITICAL": 2,
+        "FAIRNESS AND EQUALITY": 4,
+        "PUBLIC OPINION": 2,
+        "OTHER": 2
+      },
+      "worst_recall": [
+        [
+          "LAW AND ORDER, CRIME AND JUSTICE",
+          0.0,
+          1
+        ],
+        [
+          "POLITICAL",
+          0.3333333333333333,
+          3
+        ],
+        [
+          "CONSTITUTIONALITY AND JURISPRUDENCE",
+          0.5,
+          2
+        ],
+        [
+          "FAIRNESS AND EQUALITY",
+          0.5,
+          2
+        ],
+        [
+          "POLICY PRESCRIPTION AND EVALUATION",
+          0.8648648648648649,
+          37
+        ],
+        [
+          "ECONOMY",
+          1.0,
+          1
+        ],
+        [
+          "EXTERNAL REGULATION AND REPUTATION",
+          1.0,
+          1
+        ],
+        [
+          "MORALITY",
+          1.0,
+          1
+        ]
+      ],
+      "top_confusions": [
+        {
+          "gold": "POLICY PRESCRIPTION AND EVALUATION",
+          "pred": "PUBLIC OPINION",
+          "count": 2,
+          "example_indices": [
+            181,
+            277
+          ]
+        },
+        {
+          "gold": "LAW AND ORDER, CRIME AND JUSTICE",
+          "pred": "POLICY PRESCRIPTION AND EVALUATION",
+          "count": 1,
+          "example_indices": [
+            88
+          ]
+        },
+        {
+          "gold": "POLICY PRESCRIPTION AND EVALUATION",
+          "pred": "POLITICAL",
+          "count": 1,
+          "example_indices": [
+            160
+          ]
+        },
+        {
+          "gold": "CONSTITUTIONALITY AND JURISPRUDENCE",
+          "pred": "FAIRNESS AND EQUALITY",
+          "count": 1,
+          "example_indices": [
+            163
+          ]
+        },
+        {
+          "gold": "FAIRNESS AND EQUALITY",
+          "pred": "POLICY PRESCRIPTION AND EVALUATION",
+          "count": 1,
+          "example_indices": [
+            190
+          ]
+        },
+        {
+          "gold": "POLICY PRESCRIPTION AND EVALUATION",
+          "pred": "FAIRNESS AND EQUALITY",
+          "count": 1,
+          "example_indices": [
+            260
+          ]
+        },
+        {
+          "gold": "POLICY PRESCRIPTION AND EVALUATION",
+          "pred": "OTHER",
+          "count": 1,
+          "example_indices": [
+            262
+          ]
+        },
+        {
+          "gold": "POLITICAL",
+          "pred": "FAIRNESS AND EQUALITY",
+          "count": 1,
+          "example_indices": [
+            271
+          ]
+        },
+        {
+          "gold": "POLITICAL",
+          "pred": "POLICY PRESCRIPTION AND EVALUATION",
+          "count": 1,
+          "example_indices": [
+            309
+          ]
+        }
+      ]
+    },
+    "frames_congress": {
+      "task": "frames_congress",
+      "cache_path": "/home/agent/codebookss/gilardi_results/cache_codex_chatgpt_frames_congress_gpt55_adddev_v4.jsonl",
+      "n": 50,
+      "kappa": 0.6228926353149956,
+      "kappa_ci": [
+        0.4645247657295851,
+        0.7551338121021111
+      ],
+      "accuracy": 0.66,
+      "f1_macro": 0.6159166323872206,
+      "f1_weighted": 0.6379797065679419,
+      "legal_rate": 1.0,
+      "support": {
+        "HEALTH AND SAFETY": 8,
+        "PUBLIC OPINION": 2,
+        "OTHER": 6,
+        "QUALITY OF LIFE": 2,
+        "ECONOMY": 7,
+        "MORALITY": 4,
+        "POLICY PRESCRIPTION AND EVALUATION": 8,
+        "FAIRNESS AND EQUALITY": 1,
+        "CONSTITUTIONALITY AND JURISPRUDENCE": 2,
+        "LAW AND ORDER, CRIME AND JUSTICE": 3,
+        "POLITICAL": 3,
+        "CAPACITY AND RESOURCES": 1,
+        "EXTERNAL REGULATION AND REPUTATION": 1,
+        "CULTURAL IDENTITY": 1,
+        "SECURITY AND DEFENSE": 1
+      },
+      "pred_distribution": {
+        "HEALTH AND SAFETY": 7,
+        "PUBLIC OPINION": 3,
+        "OTHER": 7,
+        "ECONOMY": 10,
+        "QUALITY OF LIFE": 1,
+        "MORALITY": 4,
+        "FAIRNESS AND EQUALITY": 3,
+        "POLICY PRESCRIPTION AND EVALUATION": 3,
+        "CONSTITUTIONALITY AND JURISPRUDENCE": 3,
+        "LAW AND ORDER, CRIME AND JUSTICE": 3,
+        "POLITICAL": 3,
+        "CAPACITY AND RESOURCES": 1,
+        "SECURITY AND DEFENSE": 1,
+        "CULTURAL IDENTITY": 1
+      },
+      "worst_recall": [
+        [
+          "EXTERNAL REGULATION AND REPUTATION",
+          0.0,
+          1
+        ],
+        [
+          "SECURITY AND DEFENSE",
+          0.0,
+          1
+        ],
+        [
+          "POLICY PRESCRIPTION AND EVALUATION",
+          0.25,
+          8
+        ],
+        [
+          "MORALITY",
+          0.5,
+          4
+        ],
+        [
+          "QUALITY OF LIFE",
+          0.5,
+          2
+        ],
+        [
+          "LAW AND ORDER, CRIME AND JUSTICE",
+          0.6666666666666666,
+          3
+        ],
+        [
+          "POLITICAL",
+          0.6666666666666666,
+          3
+        ],
+        [
+          "HEALTH AND SAFETY",
+          0.75,
+          8
+        ]
+      ],
+      "top_confusions": [
+        {
+          "gold": "POLICY PRESCRIPTION AND EVALUATION",
+          "pred": "ECONOMY",
+          "count": 2,
+          "example_indices": [
+            124,
+            1210
+          ]
+        },
+        {
+          "gold": "HEALTH AND SAFETY",
+          "pred": "ECONOMY",
+          "count": 1,
+          "example_indices": [
+            55
+          ]
+        },
+        {
+          "gold": "POLICY PRESCRIPTION AND EVALUATION",
+          "pred": "FAIRNESS AND EQUALITY",
+          "count": 1,
+          "example_indices": [
+            140
+          ]
+        },
+        {
+          "gold": "LAW AND ORDER, CRIME AND JUSTICE",
+          "pred": "MORALITY",
+          "count": 1,
+          "example_indices": [
+            438
+          ]
+        },
+        {
+          "gold": "ECONOMY",
+          "pred": "POLICY PRESCRIPTION AND EVALUATION",
+          "count": 1,
+          "example_indices": [
+            512
+          ]
+        },
+        {
+          "gold": "POLICY PRESCRIPTION AND EVALUATION",
+          "pred": "POLITICAL",
+          "count": 1,
+          "example_indices": [
+            667
+          ]
+        },
+        {
+          "gold": "POLICY PRESCRIPTION AND EVALUATION",
+          "pred": "MORALITY",
+          "count": 1,
+          "example_indices": [
+            739
+          ]
+        },
+        {
+          "gold": "MORALITY",
+          "pred": "CONSTITUTIONALITY AND JURISPRUDENCE",
+          "count": 1,
+          "example_indices": [
+            750
+          ]
+        },
+        {
+          "gold": "MORALITY",
+          "pred": "ECONOMY",
+          "count": 1,
+          "example_indices": [
+            1024
+          ]
+        },
+        {
+          "gold": "QUALITY OF LIFE",
+          "pred": "OTHER",
+          "count": 1,
+          "example_indices": [
+            1053
+          ]
+        },
+        {
+          "gold": "EXTERNAL REGULATION AND REPUTATION",
+          "pred": "SECURITY AND DEFENSE",
+          "count": 1,
+          "example_indices": [
+            1143
+          ]
+        },
+        {
+          "gold": "OTHER",
+          "pred": "LAW AND ORDER, CRIME AND JUSTICE",
+          "count": 1,
+          "example_indices": [
+            1200
+          ]
+        }
+      ]
+    }
+  }
+}

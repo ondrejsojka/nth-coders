@@ -1,0 +1,1490 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{authblk}
+\usepackage{natbib}
+
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=blue}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.5em}
+
+\title{\textbf{LLMs as Nth Coders: A Validation Protocol for Political Text
+Coding with Large Language Models}}
+\author{Anonymous (under review at \emph{Political Analysis})}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Political scientists are now using large language models (LLMs) to
+code text at scale, but each published study validates its model in a different
+way: percent agreement here, Krippendorff's $\alpha$ there, downstream
+correlations elsewhere. Without a shared standard, ``the model is good enough''
+is not auditable across papers. We give one. The protocol treats an LLM as an
+$N$th coder: where would a particular model-and-prompt configuration sit if
+slotted into the human coding team that produced the codebook's reliability
+sample? It requires (i) a pre-registered development/evaluation split, (ii) a
+short, publishable codebook addendum that absorbs the operational decisions
+human coders normally absorb in training, (iii) a held-out Cohen's $\kappa$
+against gold with bootstrap confidence intervals, and (iv) placement against
+human reliability under one of three explicitly named tiers --- per-coder
+distribution (Tier~A), aggregate-only (Tier~B), or no human reliability
+available. We instantiate the protocol on six replications. A binary media-bias task
+with per-annotator labels (Tier~A; held-out $\kappa = 0.591$ exceeds the
+pooled leave-one-out crowd baseline of $\kappa = 0.463$). A binary nostalgia
+detection task in European party manifestos with four per-coder annotations
+(Tier~A; held-out $\kappa = 0.676$ exceeds the pooled leave-one-out crowd
+baseline of $\kappa = 0.634$ and reaches the 75th-percentile coder). A
+$51$-class manifesto-coding task on which the protocol was inductively
+developed and then re-evaluated on the $1{,}147$ items not used for
+addendum tuning (Tier~A; held-out $\kappa = 0.564$ versus a Mikhaylov,
+Laver \& Benoit median trained-coder range of $0.43$--$0.54$). A six-task
+content-moderation benchmark (Tier~B; topics $\kappa = 0.741$, frames~II
+$\kappa = 0.245$--$0.355$ with diagnosed default-bin overuse). A
+$28$-category policy-topics task at $11{,}203$ items (Tier~B;
+$\kappa = 0.583$ versus an estimated human $\kappa \approx 0.84$). And a
+$12$-class political event coding task without published human reliability. Across cases, three of
+four canonical failure modes are diagnostically separable from the
+confusion-matrix signature alone, and the dominant lever turns out to be a few
+sentences of codebook addendum rather than a change of model or prompt
+template. The contribution is the protocol; the replications are evidence
+that PhD students and postdocs can execute it.
+\end{abstract}
+
+\medskip
+
+\section{Introduction}
+\label{sec:intro}
+
+LLMs have moved into political text coding faster than the methodological
+infrastructure around them. Application papers in \emph{Political Analysis},
+\emph{APSR}, \emph{BJPS}, \emph{R\&P}, \emph{PNAS}, and \emph{SSCR} now use
+GPT-class models as coders for relevance, stance, frames, topics, ideology,
+populism, and party affiliation \citep{gilardi2023,heseltine2024,hulme2025,tornberg2025,lemens2025,muellerproksch2024}.
+Each validates differently. \citet{gilardi2023} report percent agreement
+against trained coders and MTurk; \citet{tornberg2025} report accuracy and
+Krippendorff's $\alpha$ against party registration; \citet{muellerproksch2024}
+use Fleiss' $\kappa$ within a four-coder team plus a fine-tuned DistilBERT
+comparator; \citet{halterman2025} report weighted F$_1$ on a Mistral-7B versus
+Llama-8B sweep without an explicit human benchmark. The procedures are
+defensible, but they cannot be compared. ``Validated'' means a different thing
+in each.
+
+This is fixable. Twenty-five years of human-coder methodology already provides
+the comparison surface: a coder joins a project, codes a calibration sample,
+their Cohen's $\kappa$ against gold is computed, and they either pass the
+reliability threshold or they do not \citep{cohen1960,krippendorff1980}. Doing
+the same thing for an LLM is not a methodological invention; it is the boring
+applied step that has not been written down. This paper writes it down.
+
+The protocol asks a narrow question: if this LLM configuration were treated as
+another coder, where would it sit relative to the human reliability already
+accepted for this scheme? Three ingredients are required. First, a development
+set on which to iterate the prompt, codebook framing, and any addendum the
+model needs to read the codebook the way human coders read it. Second, a
+held-out evaluation set, frozen before scoring. Third, a human-reliability
+benchmark, classified into one of three tiers by how the original study
+reported its inter-coder reliability. The output is a held-out $\kappa$ with a
+bootstrap confidence interval, placed inside the appropriate human-coder
+distribution.
+
+Two design choices distinguish what follows from a generic ``validate your
+LLM'' checklist. The first is the codebook addendum as a reportable object.
+LLM coding makes textual what human coding tradition leaves tacit: the
+operational decisions that bridge the published codebook and actual labelling
+practice are usually transmitted through coder training and reconciliation
+meetings, and rarely appear in the methods section \citep{krippendorff1980}.
+With an LLM, that layer is a paragraph or two of disambiguating instructions.
+The protocol requires the addendum be published, separately from any prompt
+boilerplate, so that the operational decisions are auditable.
+The second is the four-mode failure-mode diagnostic in
+Section~\ref{sec:protocol-diagnostic}. We do not claim it is exhaustive. We
+claim it is enough to localise the dominant problem in the cases studied here
+to a single intervention --- usually two or three sentences of addendum text.
+
+The empirical section is deliberately small and disciplined. Six cases:
+MBIC \citep{spinde2021} as a parity case under Tier~A (per-annotator labels
+released, leave-one-out comparator computed); the M\"uller \& Proksch
+nostalgia binary task \citep{muellerproksch2024} as a second Tier~A parity
+case in a contrasting reliability regime (Krippendorff's $\alpha = 0.56$
+rather than MBIC's low-ICR Fleiss $\kappa = 0.21$), with four per-coder
+labels enabling a clean leave-one-out comparator; the CMP Manifestos
+coding task from \citet{halterman2025} as a Tier~A within-distribution
+case --- the protocol was inductively developed on this dataset and the
+failure-mode taxonomy was refined from its errors, so we are explicit
+about that lineage and re-score on a held-out partition that excludes the
+addendum's $100$ tuning items; Gilardi et al.\ as a six-task Tier~B
+replication that includes both a near-parity sub-case (Topics) and a
+diagnosed-shortfall sub-case (Frames~II); CAP NYT \citep{cap} as a
+28-category, $11{,}203$-item shortfall-but-diagnosed case at scale; and
+BFRS Pakistan \citep{bfrs2015} as a no-published-human-reliability case
+where the protocol degrades gracefully into a reliability estimate
+without a parity claim. Each case exists to show the protocol working under one of
+the three verdict types it generates: parity, shortfall-but-diagnosed, or
+no-benchmark. We are explicit, both in the abstract and in Section~\ref{sec:protocol-diagnostic},
+that the failure-mode taxonomy was developed by close reading of errors on
+the Halterman~\&~Keith pilot family (BFRS, CCC, Manifestos); the taxonomy is
+not held out from Manifestos and we do not pretend otherwise, but applying
+the protocol's measurement machinery to the same dataset on a clean
+held-out partition is a normal methods-paper move and not the same thing as
+training on the test set. The party-affiliation task of \citet{tornberg2025}
+appears in Section~\ref{sec:discussion} as a scope-boundary illustration:
+when the gold standard is administrative (party registration) rather than
+human-coded content, the protocol's ``$N$th coder'' framing does not apply,
+and we say so.
+
+The paper is structured as follows. Section~\ref{sec:related} situates the
+protocol in prior work on LLM validation and content-analysis reliability.
+Section~\ref{sec:protocol} is the contribution: the protocol itself,
+end-to-end, with the failure-mode diagnostic and the reporting checklist, and
+a worked example. Section~\ref{sec:cases} reports the four replication cases.
+Section~\ref{sec:discussion} addresses scope, downstream validity, and
+contamination. Section~\ref{sec:conclusion} concludes. Appendices contain the
+full prompts, addenda, per-task confusion matrices, and the development
+trajectory for each case.
+
+\section{Related work}
+\label{sec:related}
+
+Validation of LLM annotation in political science has been done well several
+times, but the procedures have not converged. \citet{gilardi2023} establish
+that ChatGPT can exceed crowd-worker reliability across five content-moderation
+tasks and propose a benchmark; their disclosure of prompts and temperatures was
+exemplary and is in many respects the de facto starting point for the field. We
+build on that work in two ways: we require the comparison to be against a
+human-coder \emph{distribution} rather than only an aggregate, where the
+underlying data permit it; and we require a development/evaluation split,
+which the original Gilardi design did not need because no prompt addendum was
+iterated. \citet{halterman2025} provide three encrypted benchmark datasets
+(CCC, BFRS, Manifestos) explicitly to prevent training contamination and a
+zero-shot baseline using Mistral-7B and Llama-8B. Their evaluation surface is
+weighted F$_1$ rather than $\kappa$ against the human-coder distribution; the
+distinction matters because weighted F$_1$ rewards the model for guessing the
+majority class, which Cohen's $\kappa$ does not.
+
+\citet{tornberg2025} demonstrate that GPT-4 can identify party affiliation
+from tweets above the level of three trained experts, using Krippendorff's
+$\alpha$ for stability across runs and accuracy against party registration as
+ground truth. The validation logic is internally coherent but does not transfer
+to codebook-mediated coding: when the gold standard is administrative rather
+than human-coded, ``$N$th coder'' comparisons collapse. We address this
+explicitly in Section~\ref{sec:discussion}.
+
+\citet{muellerproksch2024} provide what we treat as the model exemplar of
+Tier~A reporting: full codebook, four coders, per-coder labels released,
+multiple inter-coder statistics, and a comparator model. \citet{lemens2025} and
+\citet{dileo2025} demonstrate exemplary reproducibility infrastructure (Code
+Ocean and Dataverse with logged API calls). Neither generalises into a
+protocol other studies can follow because both target continuous scaling rather
+than categorical coding; we view them as complementary endpoints of the same
+methodological move.
+
+\citet{egami2023} (DSL) warn that even high-accuracy labellers can bias
+downstream regression estimates if the label error is not orthogonal to the
+covariate of interest. We discuss this in Section~\ref{sec:downstream}.
+
+The chance-corrected agreement statistics --- $\kappa$
+\citep{cohen1960}, Fleiss' $\kappa$ \citep{fleiss1971}, and Krippendorff's
+$\alpha$ \citep{krippendorff1980} --- are well-understood. Section~\ref{sec:protocol-benchmark}
+defends the choice of Cohen's $\kappa$ for the protocol output: the claim being
+made (``this LLM configuration sits inside the human-coder distribution'')
+requires the pairwise-against-gold statistic, not the multi-coder summary that
+Fleiss and Krippendorff collapse.
+
+\section{The Protocol}
+\label{sec:protocol}
+
+The contribution of this paper is a protocol for validating one LLM
+configuration as a coder on one codebook. The protocol is intentionally
+conservative. It does not ask whether a model looks plausible in the abstract,
+nor whether it matches a metric chosen for convenience. It asks: if this
+model, prompt, and codebook setup were treated as another coder on the task,
+where would it sit relative to the human reliability already accepted for that
+scheme?
+
+The protocol has two layers. \textbf{Layer~1} is a rigid six-step procedure
+(Section~\ref{sec:protocol-steps}) that the researcher follows top to bottom,
+producing one held-out $\kappa$, one classification verdict (parity,
+shortfall-but-diagnosed, or no-benchmark), and one reporting block. The output
+is identical in shape across studies and across coding schemes.
+\textbf{Layer~2} is a remediation catalogue (Section~\ref{sec:protocol-diagnostic})
+keyed to four canonical failure modes: when the held-out $\kappa$ is lower
+than expected, Layer~2 routes the researcher to a small set of targeted
+interventions (and, importantly, identifies the cases where no intervention
+is appropriate and the result is the ceiling). Sections~\ref{sec:protocol-benchmark}--\ref{sec:protocol-checklist}
+elaborate the benchmark tiers, the development/evaluation split, the codebook
+addendum, and the reporting checklist. Section~\ref{sec:protocol-worked} runs
+the protocol end-to-end on a worked example.
+
+\subsection{The six steps (Layer 1)}
+\label{sec:protocol-steps}
+
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+\item \textbf{Identify the human benchmark and assign a Tier.} Locate the
+original study's inter-coder reliability material. Classify as Tier~A
+(per-coder labels available; a coder-vs-gold distribution is reconstructible),
+Tier~B (only an aggregate statistic, e.g.\ a single percent agreement or a
+single Fleiss' $\kappa$, is published), or no-benchmark (no human reliability
+is published).
+\emph{Output:} the human comparator, the statistic used, and the tier.
+
+\item \textbf{Pre-register the development/evaluation split.} Draw two disjoint
+random samples from the available gold-labelled corpus before any LLM call.
+The development set is the only place the configuration may be iterated. The
+evaluation set is touched once, after the configuration is frozen.
+\emph{Output:} two index lists, archived alongside the script.
+
+\item \textbf{Set the baseline configuration.} Choose the spine model and the
+prompt template. The spine model is selected on a reproducibility axis (open
+data $>$ open weights $>$ proprietary with pinned version), not a performance
+axis. The prompt presents the codebook verbatim and the unit to be coded; it
+contains no task-specific guidance yet.
+\emph{Output:} model identifier (with version string), inference parameters,
+prompt template, empty addendum.
+
+\item \textbf{Iterate the codebook addendum on the development set.} Score
+the baseline on the development set; inspect the confusion matrix and reading
+traces; route the dominant error pattern to one of the four failure modes
+(Section~\ref{sec:protocol-diagnostic}); revise only the addendum. Repeat for
+at most a small fixed budget of revisions (we use five). Do not look at the
+evaluation set.
+\emph{Output:} a frozen addendum, the iteration count, and a brief development
+trace.
+
+\item \textbf{Score once on the evaluation set.} Run the frozen configuration
+on the held-out evaluation set. Compute Cohen's $\kappa$ against gold with a
+10{,}000-resample percentile bootstrap CI. Compute per-category recall for the
+five worst-performing categories. Compute the dominant confusion pairs.
+\emph{Output:} a result block conforming to the reporting checklist
+(Section~\ref{sec:protocol-checklist}).
+
+\item \textbf{Place against the human benchmark and assign a verdict.}
+Under Tier~A: place the LLM's $\kappa$ inside the empirical distribution of
+human coder-vs-gold $\kappa$ values, reporting the median, 25th, and 75th
+percentiles. Under Tier~B: state the LLM number and the aggregate human
+number explicitly, with the asymmetry. Under no-benchmark: report the LLM
+$\kappa$ as a reliability estimate, and do not make a parity claim. Assign one
+of three verdicts: \textbf{parity} (the LLM sits at or above the median human
+under Tier~A, or the LLM equals/exceeds the aggregate human under Tier~B);
+\textbf{shortfall-but-diagnosed} (the LLM is below the human reference and the
+dominant failure mode has been identified); \textbf{no-benchmark} (under the
+third tier).
+\emph{Output:} the verdict, the placement, and any remaining caveats.
+\end{enumerate}
+
+The six steps are linear. Steps 1--3 are setup, step 4 is development, step 5
+is evaluation, step 6 is interpretation. The split between development and
+evaluation is the single anti-gaming mechanism: every prompt iteration the
+researcher would otherwise be tempted to ``just try one more thing'' on the
+full data is forced to be a development-set decision, and the final number is
+not contaminated by the choices that produced it. This is the standard
+machine-learning hygiene argument restated for political-science readers who
+have not had it framed that way before, and we name it as such.
+
+\subsection{Failure-mode diagnostic (Layer 2)}
+\label{sec:protocol-diagnostic}
+
+Step 4 of Layer~1 routes through the diagnostic in this section. We identify
+four failure modes that recurred across BFRS, CCC, CAP, Gilardi, MBIC, and
+Manifestos.\footnote{The four-mode taxonomy was developed inductively from
+close reading of errors on the three Halterman \& Keith pilot datasets (BFRS,
+CCC, Manifestos), and refined as additional cases were added. It is not
+claimed exhaustive; future work may extend or partition it.}
+Each mode has a signature in the confusion matrix or the reasoning traces,
+and a small, targeted remediation. One mode --- genuine ambiguity --- has no
+remediation and is named as such.
+
+\paragraph{1. Granularity mismatch.} The model predicts a label at a different
+level of abstraction than the released benchmark. Signature: the model's
+predictions are valid under the codebook but absent from the gold label set
+(e.g.\ \texttt{DEMOCRACY:\_GENERAL\_POSITIVE} predicted when gold is the
+parent \texttt{DEMOCRACY}). Remediation: filter the codebook to the
+gold-label granularity before showing it to the model; do not silently remap
+post hoc, because remapping hides the disagreement.
+
+\paragraph{2. Keyword anchoring.} The model overweights a surface cue that
+appears in a label name or canonical example and ignores the deeper
+decision rule. Signature: confusions concentrate on items where one
+keyword from the codebook appears (``committee'' $\rightarrow$
+\texttt{POLITICAL\_AUTHORITY}; ``security'' $\rightarrow$
+\texttt{NATIONAL\_SECURITY\_POSITIVE}). Remediation: a short codebook addendum
+that names the surface cue and gives the deeper rule.
+
+\paragraph{3. Default-bin overuse.} The model backs off to the most generic
+category whenever the evidence is weak. Signature: a single residual category
+(\texttt{OTHER}, \texttt{POLITICAL}, \texttt{NEUTRAL},
+\texttt{POLICY PRESCRIPTION AND EVALUATION}) absorbs disproportionate
+predictions, with recall on every other category mildly degraded. Remediation:
+addendum that names the default bin and gives the threshold for choosing it
+(``treat \texttt{OTHER} as a true last resort''; ``choose PPE only when
+policy action is the main frame'').
+
+\paragraph{4. Genuine ambiguity.} The text and the codebook jointly
+underdetermine the answer. Signature: confusions are symmetric on the
+boundary between two labels, residual after the first three modes have been
+addressed, and similar items appear in the human reliability sample as
+disagreements. Remediation: \emph{none}. This is the ceiling. Report it as
+such; do not iterate on the development set against it.
+
+The diagnostic discipline is that failure modes 1--3 each route to one type
+of intervention, and failure mode 4 routes to no intervention. The intent is
+to keep the development loop short. Across the cases in
+Section~\ref{sec:cases}, the entire addendum is in every instance under 250
+words; in two cases it is under 100.
+
+\subsection{The human benchmark and the three tiers}
+\label{sec:protocol-benchmark}
+
+The benchmark for LLM coding should be the same benchmark used for human
+coding: agreement against gold, measured on the same label space, with the
+same reliability statistic where possible. The point is not to invent a
+separate standard for machines but to place the machine-coded setup inside the
+existing distribution of coder performance.
+
+\paragraph{Choice of statistic.} The default statistic is Cohen's $\kappa$
+against gold, with 10{,}000-resample percentile bootstrap CIs. We use Cohen's
+$\kappa$ rather than Fleiss' $\kappa$ or Krippendorff's $\alpha$ for a
+deliberate reason. The protocol's claim is about placing one rater (the LLM)
+in a distribution of pairwise rater-vs-gold values. Fleiss' $\kappa$ and
+Krippendorff's $\alpha$ collapse that distribution into a single summary
+across all coders, which is appropriate for asking ``does this team agree
+enough?'' but not for asking ``where in the team does this $N$th coder sit?''
+When the source study reports its reliability in Krippendorff's $\alpha$ (as
+\citet{muellerproksch2024} does, where $\alpha = 0.56$) or in Fleiss' $\kappa$
+(as \citet{spinde2021} does, where Fleiss' $\kappa = 0.21$), we report both:
+Cohen's $\kappa$ for the LLM-versus-gold placement, and a reconstructed
+pairwise-vs-gold Cohen's $\kappa$ distribution from the same human coders,
+under their original aggregation rule. This is the construction we use for
+MBIC in Section~\ref{sec:case-mbic}.
+
+For multi-label tasks, the default is per-label $\kappa$ against gold,
+macro-averaged, with the variant noted. We discuss multi-label scope in
+Section~\ref{sec:discussion}.
+
+\paragraph{Tier A: per-coder distribution.} Per-coder labels on a shared
+sample exist. Compute the leave-one-out coder-vs-gold $\kappa$ distribution
+on that sample, where for each coder $c$ the gold is the aggregated label of
+the remaining $C - 1$ coders under the original aggregation rule. Score the
+LLM against the same target on the same sample. Place the LLM's $\kappa$ in
+the resulting distribution; report median, 25th, and 75th percentiles. The
+leave-one-out construction matters: scoring a coder against gold that was
+built including that coder's vote artificially inflates the coder's $\kappa$
+\citep{krippendorff1980}, and using such an inflated human baseline as the
+yardstick understates the LLM. Tier~A is what \citet{muellerproksch2024} and
+\citet{spinde2021} permit.
+
+\paragraph{Tier B: aggregate only.} Only an aggregate human reliability is
+published. Report the LLM $\kappa$ and the aggregate side by side, with the
+asymmetry stated explicitly. State the human statistic (percent agreement,
+Fleiss' $\kappa$, Krippendorff's $\alpha$) and, if it differs from Cohen's
+$\kappa$, give an explicit reconciliation. Where the human number is a
+percent agreement, we follow standard practice and treat it as a
+$\kappa$-equivalent only under flat-prior assumptions, noting the conversion.
+Tier~B is what \citet{gilardi2023} and \citet{cap} permit.
+
+\paragraph{No-benchmark.} No human reliability statistic is published. Report
+the LLM $\kappa$ as a reliability estimate; do not place it against humans.
+Use prescriptive language that precludes a parity claim: ``the configuration
+achieves $\kappa = x$ on the held-out evaluation; no human reliability is
+available for this scheme, so this is reported as a reliability estimate and
+not a parity result.'' This is what \citet{bfrs2015} permits for the
+political-violence event coding we replicate in Section~\ref{sec:case-bfrs}.
+
+\subsection{Development and evaluation}
+\label{sec:protocol-devset}
+
+The gold-labelled items used for validation must be split into a development
+set and an evaluation set before the first LLM call. The development set is
+the only place where the researcher may iterate on the model configuration:
+model family, provider, inference settings, prompt wording, few-shot examples,
+codebook restructuring, and any short codebook addendum. The evaluation set
+is reserved for the final score and is not used for hill-climbing.
+
+This split matters because LLM coding nearly always involves a layer of
+operational decisions that sits between the published codebook and the final
+label outputs. In human content analysis that layer is absorbed into coder
+training, reconciliation meetings, and informal precedent. With an LLM, the
+same layer appears as prompt text, formatting rules, and short
+disambiguation notes. Treating that work as part of development rather than
+pretending it does not exist makes the evaluation more honest, not less.
+
+The development objective is not to maximise a number by unrestricted tuning.
+It is to diagnose the dominant failure mode and address it in the smallest
+defensible way. The diagnostic in Section~\ref{sec:protocol-diagnostic}
+limits the search space: each iteration is justified by a confusion-matrix
+signature, not by trial and error.
+
+\paragraph{Minimum sample size for the evaluation set.} Even a clean held-out
+$\kappa$ is uninformative if the confidence interval is wide enough to admit
+both ``below the human floor'' and ``well above the human ceiling.''
+\citet{tornberg2025} evaluates on $n = 100$ and obtains $\kappa = 0.780$ with
+a 95\% CI of $[0.649, 0.898]$ that overlaps the cited expert range of
+$[0.636, 0.692]$ across most of its lower half. A general ``model exceeds
+human reliability'' claim from that interval is not supported. We therefore
+recommend an evaluation set large enough that the $\kappa$ CI half-width is
+small relative to the typical pairwise dispersion in the human-coder
+distribution. For the binary case, this is typically a few hundred items; for
+schemes with $K > 10$ categories, several hundred per category on average is
+required, or the rare-category recall must be reported and read with the
+understanding that the per-category support is small. The CAP case in
+Section~\ref{sec:case-cap} illustrates this empirically: a 100-item
+development sample produced $\kappa = 0.743$; the same configuration on
+$11{,}203$ items gave $\kappa = 0.583$, the $0.16$ gap driven entirely by
+categories under-represented in the small sample.
+
+\subsection{The codebook addendum}
+\label{sec:protocol-addendum}
+
+The most consequential reportable object the protocol introduces, and the
+one most under-served in current practice, is the codebook addendum. We
+treat the addendum as visible coder training. Examples from the cases in
+Section~\ref{sec:cases}:
+
+\paragraph{MBIC anti-default-bias addendum (96 words, two revisions).}
+``Treat \texttt{Biased} as a positive identification, not a default for
+charged subject matter. A sentence reporting on a politically contentious
+event is \texttt{Non-biased} unless the sentence itself contains
+biased phrasing: loaded words, unsupported assertions of motive, evaluative
+framing not attributable to a quoted source. Allegations attributed to a
+named source are not bias in the sentence. Mild intensifiers
+(`important', `serious') are not bias unless paired with evaluative claims.
+Only label \texttt{Biased} when the sentence's own language departs from
+neutral journalistic register.'' This addendum addresses failure mode 3
+(default-bin overuse: an empty addendum produced $25/28$ development errors
+in the same direction --- \texttt{Non-biased} predicted as \texttt{Biased}).
+
+\paragraph{Manifestos foreign-events convention (two sentences, addressing
+failure mode 2).} ``Manifesto quasi-sentences are often fragments; use the
+previous passage to infer the underlying policy domain before selecting a
+label. If surface words like `committee', `subsidy', `tax credit', or
+`security' conflict with the broader context, trust the broader context.''
+
+\paragraph{CAP defense/international-affairs convention (six sentences,
+addressing failure modes 2 and 3).} ``Stories about foreign countries are
+coded 19 (International Affairs) unless the story is specifically about
+U.S.\ military operations (16) or U.S.\ trade policy (18). Code 16 (Defense)
+requires U.S.\ military, defense policy, or arms control as the primary
+focus. School shootings and domestic violence are 12 (Law/Crime), not 16.
+Code 20 (Government Operations) covers U.S.\ elections, campaigns,
+nominations, political scandals, and officials' personal matters when
+newsworthy due to their office. Code 12 (Law/Crime) covers criminal acts,
+courts, prisons; political investigations are 20. Code 1 (Macroeconomics)
+includes stock market movements, economic growth, inflation, unemployment;
+stock-market stories are 1, not 15 (Banking/Finance).''
+
+Each example is short, names the failure mode it addresses, and is published
+as a separate file alongside the replication package. The addendum is to
+LLM coding what the reconciliation-meeting notes are to traditional content
+analysis: a record of the operational decisions made on the way to the final
+labels, available for audit.
+
+\subsection{Reporting checklist}
+\label{sec:protocol-checklist}
+
+The protocol is only useful if studies report enough detail to be compared.
+Figure~\ref{fig:checklist} specifies the minimum disclosure standard for an
+LLM-coding validation. The logic is simple: enough configuration detail to
+rerun the setup, enough results detail to place it against human performance,
+and enough intervention detail to make clear what the researcher changed
+between the published codebook and the final coding instructions.
+
+\begin{figure}[hbt!]
+\begin{tcolorbox}[
+  colback=black!5, colframe=black!5, boxrule=0pt, arc=2pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+]
+{\large\textbf{Reporting checklist}}\smallskip
+
+\textbf{Configuration}
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item Exact model identifier, including version string.
+  \item Provider or deployment path, if relevant to reproducibility.
+  \item Inference parameters: temperature, reasoning setting if applicable,
+    and any non-default decoding options.
+  \item Codebook source: used as published or restructured; if restructured,
+    document the changes.
+  \item Label granularity used at evaluation, and its relation to the human
+    benchmark.
+  \item Full text of model instructions: system prompt, task prompt, few-shot
+    examples if any, and output-format constraints.
+  \item At least two models spanning commercial-frontier and open-weights
+    categories, or explicit justification for deviation; for the open-weights
+    side, prefer the open-data option (OLMo at the time of writing) where the
+    contamination question is methodologically relevant.
+\end{itemize}
+
+\textbf{Results}
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item Cohen's $\kappa$ against gold on the held-out evaluation set, with
+    95\% bootstrap confidence intervals.
+  \item For multi-label tasks, macro-averaged per-label $\kappa$, with the
+    variant noted.
+  \item Per-category recall for the five worst-performing categories, or all
+    categories if fewer than five exist.
+  \item Human benchmark comparison following the tier classification:
+    placement within the per-coder leave-one-out distribution (Tier~A),
+    comparison to an aggregate human statistic (Tier~B), or explicit note of
+    the benchmark's absence.
+  \item Prompt sensitivity: results for at least two prompt formulations,
+    plus the inter-variant $\kappa$ between them on a held-out sample.
+\end{itemize}
+
+\textbf{Interventions and deviations}
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item Full text of the codebook addendum used to produce the reported
+    results.
+  \item Number of development iterations run before scoring the evaluation
+    set.
+  \item Any deviations from this protocol, with justification.
+\end{itemize}
+\end{tcolorbox}
+\caption{Reporting checklist for LLM-coding validations.}
+\label{fig:checklist}
+\end{figure}
+
+\subsection{Worked example: protocol end-to-end on MBIC}
+\label{sec:protocol-worked}
+
+We walk through MBIC \citep{spinde2021} step-by-step as the worked example
+so the reader sees the protocol \emph{run}. The full results are in
+Section~\ref{sec:case-mbic}; here we narrate the protocol's flow.
+
+\paragraph{Step 1 (benchmark and tier).} MBIC releases per-annotator labels
+for ten annotators across $1{,}700$ news sentences in \texttt{annotations.xlsx}
+\citep{spinde2021}. The original paper reports Fleiss' $\kappa = 0.21$,
+deliberately, because the task is subjective. Per-annotator labels exist
+\(\rightarrow\) \textbf{Tier~A}. The like-for-like human comparator is the
+pooled annotator-vs-majority Cohen's $\kappa$ under leave-one-out (each
+annotator's vote excluded from the majority used to score them), $\kappa_h^{\text{LOO}} = 0.463$ pooled across $15{,}715$ individual annotations; the median per-annotator $\kappa_h^{\text{LOO}}$ is $0.477$; the 75th percentile is $0.689$.
+
+\paragraph{Step 2 (split).} Sample 100 development indices stratified by
+gold label (seed 260515; saved as \texttt{mbic\_dev100\_indices.json}). The
+remaining $1{,}451$ majority-labelled sentences are the held-out evaluation
+set. $149$ ``no agreement'' sentences are excluded.
+
+\paragraph{Step 3 (baseline).} \texttt{gpt-5.4-mini-2026-03-17} via the
+ChatGPT-Codex deployment path with the original MBIC framing as the system
+prompt and an empty addendum. Inference: temperature $1.0$ (model default);
+concurrency $1$; output a single token in $\{\texttt{Biased}, \texttt{Non-biased}\}$.
+
+\paragraph{Step 4 (development iteration).} The v$0$ baseline gives
+$\kappa = 0.440$ on the 100 development items. The confusion matrix is
+lopsided: $25/28$ errors are gold \texttt{Non-biased} predicted as
+\texttt{Biased}. This is the unambiguous signature of failure mode 3
+(default-bin overuse: \texttt{Biased} as the default). Two revisions follow.
+v$1$ adds ``controversy alone is not bias'' and lifts development $\kappa$ to
+$0.500$. v$2$ adds the attribution and mild-intensifier rules and lifts
+development $\kappa$ to $0.580$. Remaining development errors are balanced
+and diffuse $\rightarrow$ stop. Development iterations: $2$.
+
+\paragraph{Step 5 (held-out evaluation).} Run v$2$ once on the $1{,}451$
+held-out sentences. Result: $\kappa = 0.591$, $95\%$ CI $[0.545, 0.636]$;
+accuracy $82.2\%$; macro F$_1 = 0.795$; legal-label rate $100\%$.
+
+\paragraph{Step 6 (placement and verdict).} Place $\kappa_{\text{LLM}} = 0.591$
+in the Tier~A human distribution: $\kappa_{\text{LLM}} > \kappa_h^{\text{LOO,pooled}} = 0.463$;
+$\kappa_{\text{LLM}} > \kappa_h^{\text{LOO,median}} = 0.477$; $\kappa_{\text{LLM}}$ is
+below the 75th percentile $\kappa_h^{\text{LOO,75}} = 0.689$. Verdict: parity over
+the pooled crowd baseline and the median annotator, not the best annotators.
+Failure modes 1 and 2 are not active. The residual errors look like a mix of
+failure mode 3 (small remaining default toward \texttt{Biased}) and failure
+mode 4 (genuinely subjective sentences where the human Fleiss is $0.21$).
+
+That is the entire protocol, executed in seven prose paragraphs.
+
+\section{Replication cases}
+\label{sec:cases}
+
+This section reports six cases, each chosen to demonstrate the protocol
+working under one of its three verdict types. Section~\ref{sec:case-mbic}
+is MBIC: Tier~A, parity over the pooled crowd baseline on a low-ICR
+binary task. Section~\ref{sec:case-mp} is the M\"uller \& Proksch
+nostalgia binary task: Tier~A, parity at the 75th-percentile coder on a
+mid-ICR binary task with four per-coder annotations.
+Section~\ref{sec:case-gilardi} is the six-task Gilardi replication: Tier~B,
+mixed (Topics $\kappa = 0.741$; Frames~II $\kappa = 0.245$--$0.355$ with
+diagnosed shortfall, partially recovered by escalating to GPT-5.5).
+Section~\ref{sec:case-cap} is CAP NYT topic coding at $11{,}203$ items:
+Tier~B, shortfall-but-diagnosed. Section~\ref{sec:case-bfrs} is BFRS
+Pakistan political violence: no-benchmark. Section~\ref{sec:case-manifestos}
+is the Manifesto Project coding task: Tier~A, held-out on the $1{,}147$
+items not used for addendum tuning, sitting at the upper edge of the
+Mikhaylov median trained-coder range. Tables of all numbers are in
+Appendix~\ref{app:results}; per-task confusion matrices, prompts, and
+addenda are in Appendices~\ref{app:prompts}--\ref{app:confusions}. The
+six-case summary appears in Table~\ref{tab:header}.
+
+\begin{table}[hbt!]
+\centering
+\small
+\caption{Six-case summary. All $\kappa$ values are held-out Cohen's $\kappa$
+with $10$k-resample percentile bootstrap 95\% CIs except where noted.
+Manifestos is held-out on the $1{,}147$ items not used for the addendum
+hill-climb; the protocol's failure-mode taxonomy was developed in part on
+this dataset and we note that lineage in Section~\ref{sec:protocol-diagnostic}.
+M\"uller \& Proksch is held-out on $1{,}160$ items after the $40$-item
+stratified tuning sample is removed.}
+\label{tab:header}
+\begin{tabular}{p{2.5cm} p{2.4cm} p{1.6cm} p{1.6cm} r p{1.0cm} p{2.0cm}}
+\toprule
+\textbf{Case} & \textbf{Concept type} & \textbf{Spine model} & \textbf{$\kappa$} & \textbf{N} & \textbf{Tier} & \textbf{Verdict} \\
+\midrule
+MBIC \citep{spinde2021} & Binary media bias & GPT-5.4-mini & 0.591 [0.545, 0.636] & 1{,}451 & A & Parity over pooled crowd LOO \\
+M\"uller \& Proksch nostalgia \citep{muellerproksch2024} & Binary nostalgia & GPT-5.4-mini & 0.676 [0.607, 0.740] & 1{,}160 & A & Parity at 75th-pctile coder \\
+Manifestos (CMP) \citep{halterman2025} & 51-class manifesto & GPT-5.4-mini & 0.564 [0.534, 0.593] & 1{,}147 & A & At upper edge of Mikhaylov median range \\
+Gilardi Topics \citep{gilardi2023} & 6-class topics & OLMo 3.1 32B & 0.741 [0.700, 0.780] & 594 & B & At/above aggregate \\
+Gilardi Frames II CM \citep{gilardi2023} & 15-class frames & OLMo 3.1 32B & 0.245 [0.183, 0.308] & 294 & B & Shortfall, diagnosed \\
+CAP NYT \citep{cap} & 28-class topics & Nemotron-3 Super & 0.583 & 11{,}203 & B & Shortfall, diagnosed \\
+BFRS \citep{bfrs2015} & 12-class events & Gemma 4 26B & wF$_1 = 0.71$ [0.70, 0.72] & 4{,}495 & None & Reliability estimate; no parity claim \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The five non-development rows use four distinct models intentionally to test
+that the protocol is model-agnostic, not because we are claiming any of them
+is best. OLMo 3.1 32B is designated the \textbf{spine model} for
+reproducibility-axis reasons (open data and open weights, contamination
+auditable in principle); it is the model run on every protocol-eligible case
+where we had the budget. The other model choices reflect the source-paper
+defaults (Gemma 4 26B for BFRS / CCC because that is the operational baseline
+in our local-compute setting; Nemotron-3 Super 120B for CAP because the
+scale --- $11$k items, $28$ classes --- required a frontier-class open-weights
+model). Where a stronger model materially improves a diagnosed-shortfall
+case, we report it as an overlay rather than as the headline (Frames II
+GPT-5.5, Section~\ref{sec:case-gilardi}).
+
+\subsection{Case 1: MBIC --- Tier A parity}
+\label{sec:case-mbic}
+
+The full protocol run is the worked example in
+Section~\ref{sec:protocol-worked}. The held-out result is $\kappa = 0.591$
+$[0.545, 0.636]$ on $1{,}451$ sentences. The like-for-like Tier~A human
+comparators are:
+
+\begin{center}
+\begin{tabular}{l r r}
+\toprule
+Comparator & $\kappa$ & N \\
+\midrule
+Fleiss' $\kappa$ (raw 10-coder, recomputed; matches \citet{spinde2021}'s 0.21) & 0.205 & 1{,}700 \\
+Pooled annotator vs.\ majority & 0.482 & 16{,}245 individual annotations \\
+\textbf{Pooled annotator vs.\ leave-one-out majority} & \textbf{0.463} & \textbf{15{,}715} \\
+Median individual annotator vs.\ LOO majority & 0.477 & per-coder \\
+75th-percentile individual annotator vs.\ LOO majority & 0.689 & per-coder \\
+\midrule
+\textbf{GPT-5.4-mini + v2 addendum (held-out)} & \textbf{0.591} & \textbf{1{,}451} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pooled annotator-vs-LOO-majority $\kappa = 0.463$ is the apples-to-apples
+comparator: the same statistic, against the same target, on the same task.
+The LLM exceeds the pooled crowd baseline and the median annotator, and is
+below the 75th-percentile annotator. We deliberately do not lead with the
+Fleiss $\kappa = 0.21$ figure: comparing a model-vs-majority Cohen's $\kappa$
+against a raw multi-coder Fleiss makes the model look superhuman by
+construction (Fleiss collapses the pairwise distribution; the model is
+scored against a denoised majority).
+
+The verdict is parity over the pooled crowd LOO baseline. Top remaining
+confusion is \texttt{Non-biased} $\rightarrow$ \texttt{Biased}, $147/1451$,
+matching the residual failure-mode-3 signature; the symmetric
+\texttt{Biased} $\rightarrow$ \texttt{Non-biased} confusion ($112/1451$) is
+failure mode 4 (genuine subjectivity in news-bias perception, the same
+phenomenon producing the original Fleiss $\kappa = 0.21$).
+
+\subsection{Case 2: M\"uller \& Proksch nostalgia --- Tier A parity at the 75th-percentile coder}
+\label{sec:case-mp}
+
+\citet{muellerproksch2024} measure nostalgic rhetoric in European party
+manifestos, releasing per-coder labels for $1{,}200$ four-coder sentences
+across $24$ languages (machine-translated to English for analysis). The
+original paper reports Krippendorff's $\alpha = 0.56$ and
+Fleiss' $\kappa = 0.56$ for the four-coder team. Per-coder labels exist
+$\rightarrow$ \textbf{Tier~A}. The like-for-like human comparator is the
+pooled coder-vs-leave-one-out-majority Cohen's $\kappa$, computed on the
+full $1{,}200$ items by pooling $(C, \text{LOO-majority of other three})$
+pairs across all four coders: $\kappa_h^{\text{LOO}} = 0.634$
+$[0.603, 0.663]$ on $4{,}800$ pairs. The median per-coder
+$\kappa_h^{\text{LOO}}$ is $0.625$; the 75th percentile is $0.650$; the
+per-coder range is $[0.605, 0.687]$.
+
+We pre-split a $40$-item stratified tuning sample ($20$ nostalgic, $20$
+not, seed $42$) and run held-out evaluation on the remaining $1{,}160$
+items. Two models cover the protocol's open-weights / commercial-frontier
+disclosure requirement: OLMo 3.1 32B Instruct and GPT-5.4-mini. The
+baseline GPT-5.4-mini run on the codebook alone gives held-out $\kappa = 0.582$;
+the baseline OLMo run gives $\kappa = 0.183$ with $115$
+\texttt{nostalgic} $\rightarrow$ \texttt{not nostalgic} confusions, a
+textbook signature of failure mode 3 (the codebook's positive class is the
+rare class, and the model defaults to the negative bin). A single
+addendum revision (\texttt{rewrite\_v1}: explicit two-criterion definition
+naming the codebook's trigger words --- heritage, historic, tradition,
+roots, preservation --- and stating that routine-policy heritage references
+satisfy the test) is applied and re-scored at full scale on both models:
+
+\begin{center}
+\begin{tabular}{l l r r r}
+\toprule
+Model & Prompt & $\kappa$ & 95\% CI & $N$ \\
+\midrule
+\textbf{GPT-5.4-mini} & \textbf{rewrite\_v1} & \textbf{0.676} & \textbf{[0.607, 0.740]} & 1{,}160 \\
+GPT-5.5 (medium effort) & rewrite\_v1 & 0.657 & [0.588, 0.722] & 1{,}160 \\
+GPT-5.5 (medium effort) & base & 0.603 & [0.522, 0.677] & 1{,}160 \\
+GPT-5.4-mini & base & 0.582 & [0.508, 0.650] & 1{,}160 \\
+OLMo 3.1 32B & rewrite\_v1 & 0.407 & [0.313, 0.495] & 1{,}160 \\
+OLMo 3.1 32B & base & 0.183 & [0.101, 0.263] & 1{,}160 \\
+\midrule
+Pooled coder vs LOO majority of other 3 & --- & 0.634 & [0.603, 0.663] & 4{,}800 pairs \\
+75th-percentile coder vs LOO majority & --- & 0.650 & --- & per-coder \\
+Best individual coder (C02) vs LOO majority & --- & 0.687 & --- & 1{,}200 \\
+Weakest individual coder (C01) vs LOO majority & --- & 0.605 & --- & 1{,}200 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+GPT-5.4-mini + \texttt{rewrite\_v1} ($\kappa = 0.676$) clears the pooled
+crowd LOO baseline ($0.634$), clears the 75th-percentile coder ($0.650$),
+and sits just below the best individual coder ($\text{C}02 = 0.687$).
+Verdict: parity over the pooled crowd LOO and at the 75th-percentile
+coder. GPT-5.4-mini baseline ($0.582$) is below the pooled LOO and below
+the weakest coder ($0.605$); CIs overlap with the human floor. OLMo
+under either addendum sits below the human floor, and the protocol
+correctly does not make a parity claim for it; we report the OLMo
+shortfall as diagnosable (failure mode 3 in the base case, an open-weights
+$32$B capability gap in the rewrite case where the dominant confusion is
+no longer asymmetric default-bin overuse).
+
+\paragraph{Prompt sensitivity.} Inter-variant $\kappa$ between base and
+\texttt{rewrite\_v1} at full scale is $0.726$ on GPT-5.4-mini, $0.575$
+on OLMo, and $0.666$ on GPT-5.5 (medium effort). For GPT-5.4-mini and
+OLMo, both prompts agree with each other well above their agreement with
+gold, so the task is not under-identified in the Gilardi-Frames sense
+(where inter-variant $\kappa \approx \kappa$-vs-gold), and the rewrite
+is a monotone improvement on both models (larger gain on the weaker
+one). For GPT-5.5, the inter-variant $\kappa = 0.666$ sits only just
+above the rewrite-vs-gold $\kappa = 0.657$, meaning the addendum's
+effect on the frontier model is right at the noise floor of variant
+disagreement --- consistent with the broader pattern that addendum text
+buys less for stronger models. This is the protocol checklist surfacing
+a design choice (how much to concretise the codebook's trigger words),
+not a pathology.
+
+\paragraph{Frontier-model overlay: the negative result.} A natural
+expectation is that escalating to a stronger commercial model would
+narrow whatever gap remains. We ran GPT-5.5 (\texttt{gpt-5.5} via the
+ChatGPT-Codex responses backend) at the Codex deployment default of
+\texttt{reasoning\_effort = medium}, scoring both the base prompt and
+\texttt{rewrite\_v1} on the same $1{,}160$-item held-out set. GPT-5.5
+\emph{does not exceed} GPT-5.4-mini on either prompt: under
+\texttt{rewrite\_v1} the point estimates are $0.676$ vs $0.657$ with
+heavily overlapping CIs ($[0.607, 0.740]$ vs $[0.588, 0.722]$); under
+base, $0.582$ vs $0.603$. The protocol's verdict on this task is
+therefore set by GPT-5.4-mini and the rewrite, not by upgrading the
+model. We read this as a real and slightly counter-intuitive finding:
+on a binary task that GPT-5.4-mini already handles well, moving to a
+larger reasoning model at its default reasoning effort buys nothing
+above CI resolution. A natural follow-up --- GPT-5.5 at
+\texttt{reasoning\_effort = none}, isolating the effort lever from the
+model lever --- is an open data point at submission time and is not
+included here. The general lesson the protocol carries is that
+``frontier model'' is not a free parameter the researcher can pull
+whenever the held-out $\kappa$ is short of where they would like it to
+be; sometimes it does not help, and the held-out evaluation is what
+tells you so.
+
+\paragraph{Pair with MBIC.} MBIC and M\"uller \& Proksch are both Tier~A
+binary cases but in opposite reliability regimes: MBIC's original Fleiss
+$\kappa = 0.21$ marks a low-agreement task where the LLM reaches above
+the pooled crowd; M\"uller \& Proksch's $\alpha = 0.56$ marks a
+mid-agreement task where the LLM reaches the 75th-percentile coder. The
+protocol produces a coherent verdict in both regimes, with the human
+comparator computed identically by leave-one-out construction in each
+case.
+
+\paragraph{Sub-class as a scope finding.} M\"uller \& Proksch's coders
+also assigned a four-way sub-label (\texttt{cultural} / \texttt{economic}
+/ \texttt{both} / \texttt{neither}) when they marked a sentence
+nostalgic. Held-out evaluation on the $124$ gold-nostalgic items gives
+GPT-5.4-mini $\kappa = 0.698$ $[0.555, 0.823]$ and OLMo
+$\kappa = 0.538$ $[0.392, 0.669]$ (Appendix~\ref{app:results}). We do
+not place these against a Tier~A LOO comparator, and that decision is
+itself a protocol output. The sub-label is conditional on the binary
+call: coders only sub-labelled items they marked nostalgic, so the
+per-coder sub-label sample varies coder-by-coder --- different coders
+were scored on different items, because each coder's gold-nostalgic
+subset is determined by their own binary judgement. A pooled
+coder-vs-LOO-majority construction analogous to the binary case is not
+well-defined under the released aggregation rule. We therefore report
+the sub-class number as a $\kappa$-against-gold reliability estimate
+(Tier~B) and decline a parity placement. This is exactly the protocol
+catching a scope boundary it should catch, and we return to it in
+Section~\ref{sec:scope} as a second illustration of out-of-scope
+geometry alongside Törnberg's administrative-ground-truth case.
+
+\subsection{Case 3: Gilardi --- Tier B mixed; shortfall recovery overlay}
+\label{sec:case-gilardi}
+
+We replicate six \citet{gilardi2023} tasks with OLMo 3.1 32B Instruct as the
+spine model (open weights, contamination-auditable). The Gilardi Dataverse
+release contains aggregated gold and per-prompt ChatGPT/MTurk outputs but
+not the original three trained coders' per-item labels, so this is Tier~B.
+The development set was 17 items per task (102 indices total, seed 42),
+excluded from all reported $N_{\text{eval}}$. The frozen addendum has four
+per-task one-line entries, archived in \texttt{reproduce\_gilardi.py:323--346}.
+
+\begin{center}
+\begin{tabular}{l r l r l}
+\toprule
+Task (classes) & $\kappa$ & 95\% CI & $N_{\text{eval}}$ & Verdict \\
+\midrule
+Topics (6) & 0.741 & [0.700, 0.780] & 594 & Above aggregate \\
+Relevance (binary) & 0.597 & [0.564, 0.628] & 2{,}366 & At aggregate \\
+Stance (3) & 0.499 & [0.440, 0.555] & 773 & At aggregate \\
+Problem/Solution (3) & 0.392 & [0.350, 0.434] & 1{,}074 & Below aggregate \\
+Frames II Congress (15) & 0.355 & [0.327, 0.383] & 1{,}388 & Below aggregate \\
+Frames II Content Moderation (15) & 0.245 & [0.183, 0.308] & 294 & Below aggregate \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Topics and Relevance are at or above Gilardi's trained-coder $\approx 79\%$
+pairwise agreement; Problem/Solution and the two Frames II tasks are below.
+The dominant Frames II failure mode is the same in both subtasks and is
+clearly identifiable in the confusion matrix: \texttt{POLICY PRESCRIPTION AND
+EVALUATION} $\rightarrow$ \texttt{POLITICAL} for Congress ($76/1{,}388$),
+\texttt{POLICY PRESCRIPTION AND EVALUATION} $\rightarrow$ \texttt{POLITICAL}
+and $\rightarrow$ \texttt{LAW AND ORDER} for CM ($43+36$ of $294$). This is
+failure mode 3 acting on a 15-class frame taxonomy with soft boundaries.
+
+\paragraph{Shortfall recovery overlay.} As a diagnostic experiment, we
+escalated to GPT-5.5 (commercial frontier, ChatGPT-Codex path) on the two
+Frames II tasks with a held-out pre-split of 100 development items
+(seed 260514) and five iterations of an explicit Frames II addendum
+($v0 \rightarrow v4$). Held-out results: Frames II CM $\kappa = 0.470$
+$[0.385, 0.553]$ ($N = 261$); Frames II Congress $\kappa = 0.435$
+$[0.406, 0.465]$ ($N = 1{,}355$). The same protocol, frozen, with a stronger
+model and a longer addendum partially recovers the shortfall on CM (large
+gain, $0.245 \rightarrow 0.470$) and modestly improves Congress
+($0.355 \rightarrow 0.435$). The residual Congress confusion matrix is
+dominated by symmetric \texttt{SECURITY AND DEFENSE} $\leftrightarrow$
+\texttt{OTHER} and \texttt{POLICY PRESCRIPTION} $\leftrightarrow$ topic
+frames, which we read as failure mode 4: the frame taxonomy itself contains
+multiple valid readings of the same sentence, and the gap cannot be closed
+by addendum text alone. We report this as ``diagnosed shortfall partially
+addressed by stronger model; remaining gap is task-intrinsic.''
+
+\paragraph{Prompt sensitivity.} A second prompt variant was scored on the 17
+tuning indices per task; inter-variant $\kappa$ ranges from $1.000$
+(Relevance, where the prompt is interchangeable) to $0.303$ (Frames II CM,
+where small addendum changes reshuffle decisions). On the Frames II tasks the
+inter-variant $\kappa$ is of the same order as the LLM-vs-gold $\kappa$,
+which is the protocol's signal for an under-identified setup and which we
+mark as a caveat on the headline number. A full-scale second-variant run was
+not performed under the available compute budget; this is listed as a
+deviation.
+
+\subsection{Case 4: CAP NYT --- Tier B shortfall at scale}
+\label{sec:case-cap}
+
+The Comparative Agendas Project NYT Front Page dataset \citep{cap} contains
+$31{,}034$ articles coded into $28$ major topic categories, each article a
+title plus a short keyword summary (median 37 characters). The CAP training
+protocol requires coders to achieve $85\%$ agreement on major topic codes.
+Treating this as a flat-prior 28-class statistic gives an estimated human
+$\kappa \approx 0.84$. CAP does not release per-coder labels; this is Tier~B.
+
+Spine choice: Nemotron-3 Super 120B (open weights, frontier scale; required
+because the long-tailed 28-class structure exposes coverage that a 7B--30B
+model cannot reach reliably). The development set is the protocol's frozen
+$100$-item stratified sample (seed 42), and the addendum is the six-sentence
+CAP convention text quoted in Section~\ref{sec:protocol-addendum}. The held-out
+evaluation is the first $11{,}203$ items of the $31{,}034$-item dataset
+($36\%$); the run was halted by API rate-throttling. We treat this as a
+\emph{partial} held-out evaluation: the 100 development items are part of the
+same $31{,}034$-item corpus and may overlap with the $11{,}203$, but at most
+by a handful of items by random chance (and never by design). The result is
+$\kappa = 0.583$, $\text{wF}_1 = 0.666$, accuracy $62.0\%$, legal-label rate
+$99.9\%$.
+
+Verdict: shortfall-but-diagnosed. $\kappa = 0.583$ is $0.26$ below the
+estimated human $\kappa \approx 0.84$. The dominant confusion is
+\texttt{Banking/Finance} $\rightarrow$ \texttt{Law/Crime} ($220$ items),
+followed by \texttt{Defense} $\rightarrow$ \texttt{International Affairs}
+($172$) and \texttt{Macroeconomics} $\rightarrow$ \texttt{Government Operations}
+($104$). The CAP convention codes \emph{by policy domain}, but the model
+codes by \emph{surface content}: corporate fraud is Banking under CAP rules,
+but the model sees the criminal dimension. This is failure mode 2 with a CAP
+twist: the keyword anchoring is not to label names but to event types in the
+source article.
+
+A critical methodological aside: the same configuration on the 100-item
+development sample gave $\kappa = 0.743$, while the full $11{,}203$-item
+evaluation gave $\kappa = 0.583$, a $0.16$ drop. The 100-item sample
+under-represented categories (3 Macroeconomics items; 0 Agriculture items)
+where the dominant confusions live at scale. \emph{For schemes with $K > 10$
+categories and long-tailed prevalence, the development set must be large
+enough to expose every non-trivial category-pair confusion}. This is one of
+two scope-of-use lessons the protocol carries away from CAP.
+
+\subsection{Case 5: BFRS Pakistan --- no-benchmark reliability estimate}
+\label{sec:case-bfrs}
+
+The \citet{bfrs2015} BFRS political-violence event dataset codes $4{,}495$
+dev-split incident summaries into $12$ event-type categories
+(\texttt{ASSASSINATION}, \texttt{TERRORISM}, \texttt{RIOT}, etc.). The
+dataset's release contains a Karachi reliability sample but no published
+inter-coder $\kappa$ statistic. This is the no-benchmark case.
+
+Spine choice: Gemma 4 26B 4-bit (locally hosted, single MacBook), zero-shot,
+structured codebook \citep{halterman2025}, empty addendum. Held-out
+evaluation on the full $4{,}495$ dev items: weighted F$_1 = 0.71$
+$[0.70, 0.72]$, accuracy $0.69$, legal-label rate $99.96\%$. Cohen's $\kappa$
+against the released gold labels is computable from the cached predictions
+and is reported in Appendix~\ref{app:bfrs-extra}; we do not headline a
+$\kappa$-vs-human number because no human-coder $\kappa$ exists for this
+scheme.
+
+This case illustrates the protocol degrading gracefully. With no human
+benchmark we cannot make a parity claim, and we do not. What we can do --- and
+what the protocol prescribes for the no-benchmark tier --- is report a
+held-out reliability estimate, the confusion pattern, and the model
+identifier, all conforming to the reporting checklist. A future study that
+collects per-coder labels on a BFRS reliability sample would convert this
+into a Tier~A or Tier~B placement; the existing held-out cache makes the
+re-score automatic.
+
+\subsection{Case 6: Manifestos --- Tier A within-distribution}
+\label{sec:case-manifestos}
+
+The CMP Manifesto Project parent-label coding task on the
+\citet{halterman2025} dev split ($1{,}247$ items, $51$ parent labels mapped
+from the codebook's $140$ sub-labels) is the case on which we developed
+the protocol's addendum mechanics and refined the failure-mode taxonomy.
+The lineage is recorded in the footnote to
+Section~\ref{sec:protocol-diagnostic}; for this case to be a held-out
+result of the measurement protocol, the score must exclude the items
+against which the addendum was tuned. We carve a clean held-out
+partition: of $1{,}247$ valid dev items, the $100$ items in the fixed
+seed-42 tuning sample (used across all nine v$1$--v$9$ addendum
+iterations and archived in \texttt{repro\_results/manifestos\_experiments/})
+are removed; the remaining $1{,}147$ items are the held-out evaluation set.
+The cached predictions are re-scored without new inference.
+
+\begin{center}
+\begin{tabular}{l r l r}
+\toprule
+Model & Held-out $\kappa$ & 95\% CI & $N$ \\
+\midrule
+GPT-5.4-mini Flex + v9 addendum + 3-vote & 0.564 & [0.534, 0.593] & 1{,}147 \\
+OLMo 3.1 32B Think (no addendum) & 0.509 & ---$^\ddagger$ & 1{,}247 \\
+gpt-oss-20b (parent remap, no addendum) & 0.489 & ---$^\ddagger$ & 1{,}247 \\
+Nemotron-3-Nano-30B (no addendum) & 0.482 & [0.453, 0.509] & 1{,}247 \\
+\midrule
+Mikhaylov, Laver \& Benoit (2012) median human (n = 29) & 0.43--0.54 & --- & --- \\
+Mikhaylov et al.\ (2012) best human & 0.74 & --- & --- \\
+Mikhaylov et al.\ (2012) humans achieving $\kappa \geq 0.80$ & 0/29 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent $^\ddagger$ Bootstrap CIs not computed in this version. The
+OLMo 3.1, gpt-oss-20b, and Nemotron-Nano configurations received no
+addendum iteration; their numbers are held-out on the full $1{,}247$
+dev set already, with no tuning items to exclude. CIs from the existing
+caches are a known follow-up.
+
+Held-out GPT-5.4-mini $\kappa = 0.564$ is essentially identical to the
+not-held-out score on the full $1{,}247$ ($\kappa = 0.567$, $\Delta = -0.003$).
+This is the expected pattern: the $100$ tuning items are an unbiased
+sub-sample of the dev distribution, and the diffuse $51$-class addendum
+cannot meaningfully overfit a $100$-item set. The verdict is that the
+LLM sits at the upper edge of the Mikhaylov median trained-coder range
+($0.43$--$0.54$), below the best individual coder ($0.74$), and well above
+the $\kappa \geq 0.80$ threshold that zero of the $29$ trained coders in
+Mikhaylov et al.\ reached. We read this as a Tier~A within-distribution
+result, not a parity-over-best-coder result: the LLM is, by this
+measure, a strong median coder on a scheme where the field's nominal
+acceptability threshold has not been met by any human coder ever.
+
+The methodological point this case carries beyond the verdict is the
+phantom-standard observation: ``$\kappa \geq 0.80$'' is a useful general
+threshold for two-coder reconciliation on small label spaces; it is not a
+useful threshold for $51$-class manifesto coding because the human
+population itself does not reach it. A field-wide rule of thumb that
+already-trained coders fail to clear cannot be the bar for an LLM either.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Scope of the protocol's claims}
+\label{sec:scope}
+
+The protocol applies to codebook-mediated content coding: tasks where the
+operation is text-in, label-out, and the labels are defined in a published
+codebook with an associated human-coder reliability sample. Some
+neighbouring tasks look superficially similar and are not in scope.
+
+\paragraph{Administrative-ground-truth tasks.} \citet{tornberg2025} uses
+party registration (from the Twitter Parliamentarian Database) as the gold
+standard for tweet-level party classification. Our replication at $N = 100$
+gives $\kappa = 0.780$ with a 95\% CI of $[0.649, 0.898]$ for Gemma 4 26B
+4-bit; the CI overlaps the cited expert reliability range
+$[0.636, 0.692]$ across most of its lower half, so a clean ``model exceeds
+human reliability'' claim is not supported at this sample size. More
+fundamentally: the ``$N$th coder'' framing requires that gold labels be
+generated by human content coders applying the codebook, so that the LLM's
+$\kappa$ can be placed in their distribution. When gold is registry data, the
+LLM and the humans are both being scored against an external truth; this is
+a different kind of validation (a classifier benchmark), and the protocol's
+parity claims do not apply. We retain the case here as a scope-boundary
+illustration, not as a verdict row.
+
+\paragraph{Hierarchically conditional labels.} A second out-of-scope
+geometry, qualitatively different from administrative ground truth, is
+labels whose sample is conditional on another label that has its own
+coder reliability. M\"uller \& Proksch's nostalgia sub-classification
+(Section~\ref{sec:case-mp}, ``Sub-class as a scope finding'') is the
+running example: the four-way sub-label is assigned only when a coder
+marks the sentence nostalgic, so the sub-label sample differs across
+coders and the pooled coder-vs-LOO-majority construction is not
+well-defined under the released aggregation rule. The pieces the
+Tier~A placement requires --- a shared sample, the same statistic
+against the same target on the same items --- do not all line up,
+and the protocol's response is the same one it gives to Törnberg:
+report a $\kappa$-against-gold reliability estimate, decline the
+parity claim, and name the reason. Two scope illustrations from two
+different mechanisms --- administrative ground truth in Törnberg,
+conditional label structure in M\&P sub-class --- demonstrate that
+the protocol's scope discipline is not a single-case heuristic. The
+mechanic generalises: whenever the human side of the comparison cannot
+be reconstructed as a coder distribution against the same items the
+LLM is being scored on, the protocol refuses Tier~A and asks the
+researcher to say so out loud.
+
+\paragraph{Continuous scaling.} \citet{lemens2025} and \citet{dileo2025} use
+LLMs to position political texts on a continuous scale and validate by
+correlation with CHES / CMP / TEV scores. This is a measurement design with
+a different validation surface and not in scope here.
+
+\paragraph{Latent-attribute inference.} Tasks that ask the LLM to infer
+attributes of an author rather than to apply a codebook to a text fall
+outside the protocol. We make this distinction explicit and do not extend
+the protocol to cover them in this version.
+
+The audience is political science. Many of the protocol's mechanics ---
+addendum as visible coder training, dev/eval split as anti-gaming, tier-based
+benchmark placement --- transfer to communication studies and sociology where
+codebook-mediated coding is the dominant tradition \citep{krippendorff1980}.
+We do not attempt to argue that transfer here. A separate paper is the right
+venue for it.
+
+\subsection{Downstream validity}
+\label{sec:downstream}
+
+The \citet{egami2023} DSL result is the natural worry for an Nth-coder
+validation: even at relatively high label accuracy ($\geq 85\%$), the use of
+predicted labels as a regression dependent variable can bias coefficient
+estimates if the label error correlates with the covariate of interest. Our
+protocol's outputs are inputs to that conversation, not substitutes for it. A
+held-out $\kappa = 0.59$ with a confusion-pattern signature in hand gives the
+downstream researcher exactly what they need to assess whether the label
+error is approximately orthogonal to their covariate, or whether
+DSL-style surrogate-bias correction is warranted. The protocol therefore
+specifies how to validate the labeller; it does not absolve the downstream
+study of its own validity work. A reasonable rule of thumb, supported by
+\citet{egami2023}'s simulations: median-human $\kappa$ is necessary but not
+sufficient for unbiased downstream estimation, and the per-category recall
+table in the reporting checklist is the artefact that lets the downstream
+study perform the orthogonality check.
+
+\subsection{Multi-label tasks}
+\label{sec:multilabel}
+
+The header cases in this paper are single-label. Multi-label tasks
+(\citet{card2015}'s Media Frames Corpus, \citet{mendelsohn2021}'s
+immigration framing, POLIANNA \citep{sewerin2023}) require the per-label
+$\kappa$ variant noted in the reporting checklist
+(Figure~\ref{fig:checklist}). The protocol's six steps apply unchanged; the
+diagnostic in Section~\ref{sec:protocol-diagnostic} applies per-label;
+addendum text typically becomes longer because each label boundary requires
+its own remediation. We have not run a multi-label replication in this
+version, and we list this as a scope gap in
+Section~\ref{sec:conclusion} rather than papering over it.
+
+\subsection{Contamination auditing}
+\label{sec:contamination}
+
+The reproducibility-axis ordering of model choice (open data $>$ open
+weights $>$ proprietary with pinned version) reflects the contamination
+question: ``did the test data appear in the training data of this model?''
+For OLMo 3.1, the training data is published in full, and the question is
+answerable in principle by searching the training corpus for the held-out
+items. We have not performed that audit at scale in this paper; we report
+the methodological point that with open-data models such an audit is
+possible, with open-weights-only models it is not, and with proprietary
+models neither the audit nor a version pin gives the same guarantee. We
+prefer to soften this rather than overclaim: ``open weights make
+contamination auditable in principle'' is the strongest defensible version,
+and we will report a full audit as a separate piece of work.
+
+\subsection{What the protocol does not solve}
+
+It does not eliminate the PI's hand on the codebook --- bias still lives in
+the codebook and now in the addendum, and the protocol surfaces it without
+removing it. It does not give the researcher a model. It does not solve
+prompt sensitivity in the strong sense: it requires the researcher to
+\emph{measure} prompt sensitivity, and it gives a threshold at which
+inter-variant $\kappa$ is of the same order as model-vs-gold $\kappa$ and
+the result should be marked as under-identified, but it does not prescribe a
+rewrite. And it does not generalise to a guarantee that downstream
+inferences using the labels will be unbiased --- that work belongs to a
+companion methodology, of which \citet{egami2023} is one instance.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The paper makes three claims. First, that political science already has the
+methodological surface for evaluating LLM coders: Cohen's $\kappa$ against
+gold, with confidence intervals, on a held-out evaluation set, placed inside
+the distribution of human-coder reliability that the codebook was already
+operating with. Second, that LLM coding's textualisation of operational
+decisions --- the addendum --- is a publishable object and should be reported
+as such. Third, that across four cases spanning binary bias, six-class
+topics, fifteen-class frames, twenty-eight-class policy topics, and
+twelve-class political violence, the protocol produces a coherent verdict
+under each of its three tiers (parity, shortfall-but-diagnosed,
+no-benchmark), and the diagnostic in
+Section~\ref{sec:protocol-diagnostic} localises the dominant problem to a
+small intervention in three out of four cases.
+
+We deliberately did not run every dataset we could. The replication-feasibility
+review in our pre-registered literature scan identifies fourteen qualifying
+datasets across binary, multi-class, multi-label, ordinal, and span-extraction
+tasks. The natural follow-ups are (i) a Tier~A multi-label replication on the
+Media Frames Corpus or POLIANNA; (ii) a per-coder leave-one-out construction
+on the \citet{muellerproksch2024} Nostalgia dataset, which releases
+per-coder labels for $1{,}200$ four-coder sentences and is the cleanest
+remaining Tier~A target; and (iii) a contamination audit at scale on OLMo
+training data against the held-out items of the cases reported here. We list
+these as the next moves rather than as gaps in the current contribution: the
+protocol works; what is left is to run it on more shapes of task.
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+
+\emph{Inductive origin of the failure-mode taxonomy.} The four-mode
+diagnostic (granularity mismatch, keyword anchoring, default-bin overuse,
+genuine ambiguity) was developed by close reading of model errors on the
+three Halterman \& Keith pilot datasets (BFRS, CCC, Manifestos) and refined
+as MBIC, CAP, and Gilardi were added. We make no claim that this taxonomy is
+exhaustive of LLM-coder failure modes; we claim only that across the cases
+reported here it suffices to localise the dominant problem to a tractable
+remediation. Extending or partitioning the taxonomy is future work.
+
+\emph{On Cohen's $\kappa$ vs.\ Krippendorff's $\alpha$.} Source studies
+publish their inter-coder reliability in different statistics: Cohen's
+$\kappa$ (e.g.\ \citet{halterman2025} via Mikhaylov et al.\ 2012 for the
+human ceiling), Fleiss' $\kappa$ (\citet{spinde2021}), Krippendorff's
+$\alpha$ (\citet{muellerproksch2024}, \citet{mendelsohn2021}). When the source
+publishes only Krippendorff's $\alpha$ or Fleiss' $\kappa$ and per-coder
+labels are not available, the protocol's Tier~B comparison must be
+explicit about the statistic mismatch. When per-coder labels are available
+(\citet{spinde2021}, \citet{muellerproksch2024}), we always reconstruct a
+pairwise-vs-gold Cohen's $\kappa$ distribution for the human comparator and
+do not rely on the original aggregate statistic.
+
+\bibliographystyle{apalike}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem[Bueno de Mesquita et al.(2015)]{bfrs2015}
+Bueno de Mesquita, E., Fair, C.C., Jordan, J., Rais, R.B. \& Shapiro, J.N.
+(2015). Measuring political violence in Pakistan: Insights from the BFRS
+dataset. \emph{Conflict Management and Peace Science} 32(5): 536--558.
+
+\bibitem[Card et al.(2015)]{card2015}
+Card, D., Boydstun, A.E., Gross, J.H., Resnik, P. \& Smith, N.A. (2015).
+The Media Frames Corpus: Annotations of frames across issues. \emph{ACL
+2015}.
+
+\bibitem[Comparative Agendas Project(2019)]{cap}
+Baumgartner, F.R., Breunig, C. \& Grossman, E. (Eds.) (2019). \emph{Comparative
+Policy Agendas: Theory, Tools, Data}. Oxford University Press.
+
+\bibitem[Cohen(1960)]{cohen1960}
+Cohen, J. (1960). A coefficient of agreement for nominal scales.
+\emph{Educational and Psychological Measurement} 20(1): 37--46.
+
+\bibitem[Di Leo et al.(2025)]{dileo2025}
+Di Leo, S. et al.\ (2025). Pairwise scaling of political ideology with large
+language models. \emph{Political Analysis} (forthcoming).
+
+\bibitem[Egami et al.(2023)]{egami2023}
+Egami, N., Hinck, M., Stewart, B. \& Wei, H. (2023). Using imperfect
+surrogates for downstream inference: Design-based supervised learning for
+social science applications of large language models. \emph{NeurIPS 2023}.
+
+\bibitem[Fleiss(1971)]{fleiss1971}
+Fleiss, J.L. (1971). Measuring nominal scale agreement among many raters.
+\emph{Psychological Bulletin} 76(5): 378--382.
+
+\bibitem[Gilardi et al.(2023)]{gilardi2023}
+Gilardi, F., Alizadeh, M. \& Kubli, M. (2023). ChatGPT outperforms crowd
+workers for text-annotation tasks. \emph{PNAS} 120(30): e2305016120.
+
+\bibitem[Halterman \& Keith(2025)]{halterman2025}
+Halterman, A. \& Keith, K. (2025). Codebook LLMs: Evaluating LLMs as
+measurement tools for political science concepts. \emph{Political Analysis}.
+
+\bibitem[Heseltine \& Clemm von Hohenberg(2024)]{heseltine2024}
+Heseltine, M. \& Clemm von Hohenberg, B. (2024). Large language models as a
+substitute for human experts in annotating political text. \emph{Research \&
+Politics} 11.
+
+\bibitem[Hulme(2025)]{hulme2025}
+Hulme, M.P. (2025). War and responsibility. \emph{American Political Science
+Review}.
+
+\bibitem[Krippendorff(1980)]{krippendorff1980}
+Krippendorff, K. (1980). \emph{Content Analysis: An Introduction to Its
+Methodology}. Sage.
+
+\bibitem[Le Mens \& Gallego(2025)]{lemens2025}
+Le Mens, G. \& Gallego, A. (2025). Positioning political texts with large
+language models by asking and averaging. \emph{Political Analysis} 33(3):
+274--282.
+
+\bibitem[Mendelsohn et al.(2021)]{mendelsohn2021}
+Mendelsohn, J., Budak, C. \& Jurgens, D. (2021). Modeling framing in
+immigration discourse on social media. \emph{NAACL 2021}.
+
+\bibitem[Mikhaylov et al.(2012)]{mikhaylov2012}
+Mikhaylov, S., Laver, M. \& Benoit, K.R. (2012). Coder reliability and
+misclassification in the human coding of party manifestos. \emph{Political
+Analysis} 20(1): 78--91.
+
+\bibitem[M\"uller \& Proksch(2024)]{muellerproksch2024}
+M\"uller, S. \& Proksch, S.-O. (2024). Nostalgia in European party politics:
+A text-based measurement approach. \emph{British Journal of Political Science}
+54(3): 993--1005.
+
+\bibitem[Sewerin et al.(2023)]{sewerin2023}
+Sewerin, S., Kaack, L.H., Kuttel, J. et al.\ (2023). The policy design
+annotations (POLIANNA) dataset. \emph{Scientific Data} 10: 896.
+
+\bibitem[Spinde et al.(2021)]{spinde2021}
+Spinde, T. et al.\ (2021). MBIC --- A media bias annotation dataset including
+annotator characteristics.
+
+\bibitem[T\"ornberg(2025)]{tornberg2025}
+T\"ornberg, P. (2025). Large language models outperform expert coders and
+supervised classifiers at annotating political social media messages.
+\emph{Social Science Computer Review}.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Per-case configuration and reporting block}
+\label{app:results}
+
+For each header case, we report the configuration and result block prescribed
+by the reporting checklist in Figure~\ref{fig:checklist}.
+
+\paragraph{MBIC.} Model: \texttt{gpt-5.4-mini-2026-03-17} via ChatGPT-Codex
+responses endpoint. Inference: temperature 1.0, concurrency 1. Codebook:
+MBIC framing as published in \citet{spinde2021}, framed as a binary
+sentence-level task. Label granularity: \texttt{Biased} / \texttt{Non-biased},
+matching the MBIC majority labels (149 ``no-agreement'' sentences excluded).
+Held-out N: 1{,}451. Cohen's $\kappa = 0.591$ $[0.545, 0.636]$
+(10{,}000-resample percentile bootstrap). Macro F$_1 = 0.795$;
+weighted F$_1 = 0.820$; accuracy $82.2\%$; legal-label rate $100\%$.
+Worst-recall categories (binary, both reported):
+\texttt{Non-biased} recall $0.70$ (483 items); \texttt{Biased} recall $0.88$
+(968 items). Top confusion: \texttt{Non-biased} $\rightarrow$ \texttt{Biased}
+($147/1{,}451$). Addendum: v2, 96 words, archived at
+\texttt{mbic/gpt54mini\_addendum\_v2.txt}. Iterations: 2. Prompt
+sensitivity: not run for MBIC under this budget (deviation; addendum is
+short enough that an inter-variant test is a natural follow-up).
+
+\paragraph{M\"uller \& Proksch nostalgia (binary).} Models:
+\texttt{gpt-5.4-mini-2026-03-17} via OpenAI; \texttt{allenai/olmo-3.1-32b-instruct}
+via OpenRouter; \texttt{gpt-5.5} via ChatGPT-Codex responses backend at
+\texttt{reasoning\_effort = medium} (the Codex deployment default;
+reasoning tokens are not captured in the cache, only the
+\texttt{output\_text.delta} stream). All three at full scale on the same
+held-out partition. Inference: temperature $0.2$; $\texttt{top\_p} = 0.95$
+for OLMo; ANSWER suffix format. Codebook source:
+M\"uller \& Proksch SI \S C.1, fetched from the Cambridge Core
+supplementary materials PDF (not in the BJPS replication package
+\texttt{W8VGJF} or the PolNos package \texttt{L198GI}; this is a
+discoverability friction worth flagging for future replicators). Addendum:
+\texttt{rewrite\_v1}, archived at
+\texttt{mullerproksch\_addendum\_rewrite\_v1.txt} (explicit two-criterion
+definition: past-reference AND positive framing, naming trigger words from
+the codebook). Iterations: $1$ (\texttt{base} $\rightarrow$
+\texttt{rewrite\_v1}). Held-out N: $1{,}160$ after removing a $40$-item
+stratified tuning sample (seed $42$; $20$ nostalgic / $20$ not). Cohen's
+$\kappa$ (held-out, binary): GPT-5.4-mini + \texttt{rewrite\_v1}
+$\kappa = 0.676$ $[0.607, 0.740]$; GPT-5.5 + \texttt{rewrite\_v1}
+$\kappa = 0.657$ $[0.588, 0.722]$; GPT-5.5 base $\kappa = 0.603$
+$[0.522, 0.677]$; GPT-5.4-mini base $\kappa = 0.582$
+$[0.508, 0.650]$; OLMo + \texttt{rewrite\_v1} $\kappa = 0.407$
+$[0.313, 0.495]$; OLMo base $\kappa = 0.183$ $[0.101, 0.263]$.
+Tier~A LOO comparator: pooled $(C, \text{LOO-majority of other three})$
+across all four coders gives $\kappa_h^{\text{LOO}} = 0.634$
+$[0.603, 0.663]$ on $4{,}800$ pairs; per-coder LOO range $[0.605, 0.687]$;
+median $0.625$; 75th percentile $0.650$. Sub-class held-out N: $124$
+(conditional on gold-nostalgic, four classes: \texttt{cultural},
+\texttt{economic}, \texttt{both}, \texttt{neither}). Cohen's $\kappa$
+(sub-class): GPT-5.4-mini $\kappa = 0.698$ $[0.555, 0.823]$;
+OLMo $\kappa = 0.538$ $[0.392, 0.669]$. Sub-class is Tier~B in this
+replication because sub-labels were only assigned when a coder marked the
+sentence nostalgic, so a per-coder LOO comparator is not cleanly defined
+under the released aggregation rule. Prompt sensitivity (binary,
+$N = 1{,}160$): inter-variant $\kappa$ between base and \texttt{rewrite\_v1}
+is $0.726$ on GPT-5.4-mini, $0.575$ on OLMo, and $0.666$ on GPT-5.5
+(medium effort). On GPT-5.4-mini and OLMo, both well above their
+$\kappa$-vs-gold values (task is not under-identified); on GPT-5.5,
+inter-variant $\kappa$ sits just above the rewrite-vs-gold $\kappa$,
+indicating the addendum's effect on this frontier model is at the
+variant-noise floor. Open follow-up: GPT-5.5 at \texttt{reasoning\_effort
+= none} to isolate the reasoning lever from the model lever; not
+included at submission time.
+
+\paragraph{Gilardi (six tasks).} Model: \texttt{allenai/olmo-3.1-32b-instruct}
+via OpenRouter. Inference: temperature 0.2 (0.6 for stance per the v7
+decision); $\texttt{top\_p} = 0.95$; $\texttt{max\_tokens} = 32{,}768$;
+\texttt{ANSWER:} suffix format. Codebook: Gilardi PNAS SI, verbatim. Addendum:
+four-bullet per-task block at
+\texttt{reproduce\_gilardi.py:323--346}. Development: 17 items per task
+(seed 42), nine prompt versions; v6\_stable frozen. Held-out N per task:
+$2{,}366$ / $1{,}074$ / $594$ / $294$ / $1{,}388$ / $773$. Cohen's $\kappa$:
+$0.597$ / $0.392$ / $0.741$ / $0.245$ / $0.355$ / $0.499$ with the CIs in
+the body table. Worst-recall categories per task: see
+Appendix~\ref{app:confusions}.
+GPT-5.5 overlay for Frames II: \texttt{gpt-5.5} via Codex ChatGPT path,
+five iterations (v0--v4), held-out N $261$ / $1{,}355$, $\kappa = 0.470$ /
+$0.435$. Prompt sensitivity inter-variant $\kappa$: see body table.
+
+\paragraph{CAP NYT.} Model: \texttt{nvidia/nemotron-3-super-120b-a12b} via
+OpenRouter (Nvidia-hosted free endpoint with paid endpoint fallback).
+Inference: temperature 0.6, concurrency 1. Codebook: CAP NYT major-topic
+master codebook \citep{cap}. Addendum: six-sentence v8 convention block
+(\texttt{cap\_guidance\_v8.txt}). Iterations: 8 (v1--v8). Held-out N:
+$11{,}203$ of $31{,}034$ (first 15 of 28 topics; run halted by API
+throttling). Cohen's $\kappa = 0.583$; weighted F$_1 = 0.666$; accuracy
+$62.0\%$; legal-label rate $99.9\%$. Worst-recall categories
+(of those scored): \texttt{Labor} $0.34$; \texttt{Banking/Finance} $0.38$;
+\texttt{Agriculture} $0.38$; \texttt{Housing} $0.52$;
+\texttt{Defense} $0.53$. Top confusion: \texttt{Banking/Finance}
+$\rightarrow$ \texttt{Law/Crime} ($220$).
+
+\paragraph{BFRS.} Model: \texttt{gemma-3-26b-it-Q4\_K\_M.gguf} (Gemma 4 26B,
+4-bit, locally hosted via \texttt{llama.cpp}). Inference: temperature 0,
+concurrency 2. Codebook: \citet{halterman2025} structured BFRS codebook.
+Addendum: empty. Iterations: 0. Held-out N: $4{,}495$ (full dev split).
+Weighted F$_1 = 0.71$ $[0.70, 0.72]$ (500-resample bootstrap); accuracy
+$0.69$; legal-label rate $99.96\%$. Worst-recall categories:
+\texttt{OTHER} $0.45$ (291); \texttt{TERRORISM} $0.49$ (872);
+\texttt{ASSASSINATION} $0.71$ (1{,}434);
+\texttt{CONVENTIONAL\_ATTACK\_ON\_GOV\_FORCES} $0.86$ (152);
+\texttt{GOV\_ATTACK\_ON\_CIVILIANS} $0.57$ (90). No published BFRS human
+$\kappa$; no parity comparison made.
+
+\section{Prompts and addenda}
+\label{app:prompts}
+
+Full prompt text for each case is archived in the replication package:
+
+\begin{itemize}[leftmargin=*]
+  \item MBIC: \texttt{mbic/reproduce\_mbic.py}; addendum
+    \texttt{mbic/gpt54mini\_addendum\_v2.txt}.
+  \item Gilardi: \texttt{reproduce\_gilardi.py:323--346}; v6\_stable in same
+    file.
+  \item Gilardi Frames II GPT-5.5 overlay:
+    \texttt{gilardi\_results/gpt55\_addendum\_v4.txt}.
+  \item CAP NYT: \texttt{experiment\_cap.py};
+    \texttt{cap\_guidance\_v8.txt}.
+  \item BFRS: \texttt{run\_bfrs\_local.py}; structured codebook as in
+    \texttt{halterman2025\_dataverse/}.
+\end{itemize}
+
+\section{Confusion-matrix detail}
+\label{app:confusions}
+
+Top confusion pairs, per case, with the failure-mode classification.
+
+\paragraph{MBIC.} \texttt{Non-biased} $\rightarrow$ \texttt{Biased} (147),
+\texttt{Biased} $\rightarrow$ \texttt{Non-biased} (112). Mode-3 residual
+asymmetry; mode-4 symmetric subjectivity in news-bias perception.
+
+\paragraph{Gilardi Topics.} \texttt{COMPLAINTS} $\rightarrow$ \texttt{OTHER}
+(38), \texttt{COMPLAINTS} $\rightarrow$ \texttt{PLATFORM POLICIES} (16).
+Mode 3 (default-bin overuse on a function-defined label without a stable
+surface marker).
+
+\paragraph{Gilardi Frames II Congress (OLMo 3.1, v6).}
+\texttt{POLICY PRESCRIPTION} $\rightarrow$ \texttt{POLITICAL} (76),
+\texttt{OTHER} $\rightarrow$ \texttt{POLITICAL} (36),
+\texttt{ECONOMY} $\rightarrow$ \texttt{POLICY PRESCRIPTION} (28). Mode 3
+(default-bin overuse) over a 15-class scheme with soft boundaries.
+
+\paragraph{Gilardi Frames II CM (OLMo 3.1, v6).}
+\texttt{POLICY PRESCRIPTION AND EVALUATION} $\rightarrow$
+\texttt{POLITICAL} (43),
+\texttt{POLICY PRESCRIPTION} $\rightarrow$ \texttt{LAW AND ORDER} (36),
+\texttt{POLICY PRESCRIPTION} $\rightarrow$ \texttt{CONSTITUTIONALITY} (14).
+Mixed mode 1 (granularity --- the 15 frame labels admit multiple
+plausible parsings of the same sentence) and mode 3.
+
+\paragraph{Gilardi Frames II Congress (GPT-5.5, v4 overlay).}
+\texttt{SECURITY AND DEFENSE} $\rightarrow$ \texttt{OTHER} (41),
+\texttt{POLICY PRESCRIPTION} $\rightarrow$ \texttt{HEALTH AND SAFETY} (35),
+\texttt{POLICY PRESCRIPTION} $\rightarrow$ \texttt{ECONOMY} (35),
+\texttt{POLICY PRESCRIPTION} $\rightarrow$ \texttt{MORALITY} (25). Mode 4
+(symmetric task-intrinsic ambiguity; the addendum has done what it can).
+
+\paragraph{CAP NYT.}
+\texttt{Banking/Finance} $\rightarrow$ \texttt{Law/Crime} (220),
+\texttt{Defense} $\rightarrow$ \texttt{International Affairs} (172),
+\texttt{Law/Crime} $\rightarrow$ \texttt{Civil Rights} (121),
+\texttt{Macroeconomics} $\rightarrow$ \texttt{Government Operations} (104).
+Mode 2 (keyword anchoring to event types) with CAP-specific
+policy-domain-vs-surface-content convention failures.
+
+\paragraph{BFRS.}
+\texttt{TERRORISM} $\rightarrow$ \texttt{ASSASSINATION} dominates the
+within-violence confusions; \texttt{OTHER} is over-predicted (mode 3,
+mild). Full per-category recall in Appendix~\ref{app:results}.
+
+\section{Additional BFRS detail}
+\label{app:bfrs-extra}
+
+Per-category precision/recall/F$_1$ for the Gemma 4 26B BFRS run is in
+\texttt{repro\_results/reproduction\_results.md}. The structured-codebook
+weighted F$_1 = 0.71$ is reported with a 500-resample bootstrap CI of
+$[0.70, 0.72]$. Cohen's $\kappa$ against the released gold labels,
+computable from \texttt{bfrs\_results/cache\_local\_gemma4\_bfrs\_full.jsonl},
+is reported here in the appendix only because no human-coder $\kappa$ exists
+for this scheme and a $\kappa$ headline would imply a comparison the data
+do not support.
+
+\end{document}

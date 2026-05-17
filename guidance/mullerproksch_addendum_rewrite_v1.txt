@@ -1,0 +1,39 @@
+Operational addendum for the nostalgia judgement.
+
+A sentence counts as nostalgic if BOTH of the following hold:
+
+(A) The sentence refers to the past or to continuity with the past. This
+    includes explicit references to "history", "historic", "heritage",
+    "tradition(s)", "roots", "legacy", "ancestors", "for generations",
+    "for centuries", "for thousands of years", references to particular
+    past eras, and references to what should be "preserved", "protected",
+    "restored", or "continued" from what came before.
+
+(B) The sentence frames that past (or its continuity) in a positive
+    light — as a source of pride, identity, or value to be preserved —
+    rather than as a problem to be overcome or a record being criticised.
+    A sentence that describes an undesirable condition inherited from
+    the past (e.g. "long-term unemployment dating from the 1980s") does
+    NOT satisfy (B).
+
+If both (A) and (B) apply, the sentence is nostalgic. A positive
+reference to heritage, historic identity, or long-standing tradition is
+sufficient — the sentence does not need to express literal yearning for
+a specific bygone era.
+
+Sentences that are merely *about* the past (historical description,
+criticism of past governments, lists of past policy failures) are NOT
+nostalgic, because they fail (B). Sentences that are positive about
+the present or the future without reference to continuity with the
+past are NOT nostalgic, because they fail (A).
+
+Edge cases worth noting:
+- References to "the values of our forefathers", "our long-standing
+  democratic tradition", "the Christian-Western roots of Europe", or
+  "our centuries-old institutions" satisfy both (A) and (B) and are
+  nostalgic even when they appear in routine policy statements.
+- Generic calls to "preserve the environment" or "protect investments"
+  without any past-oriented framing are NOT nostalgic.
+- Economic statements about prosperity in earlier decades framed as a
+  lost ideal to recover (e.g., "the social market economy once created
+  lasting prosperity") are nostalgic (economic nostalgia).

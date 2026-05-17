@@ -1,0 +1,91 @@
+{
+  "dataset": "manifestos",
+  "split": "dev",
+  "index": "v4_olmo-3-32b-think_olmo2",
+  "probe_mode": "labeled",
+  "start": 0,
+  "limit": 8,
+  "results": [
+    {
+      "row_idx": 2,
+      "probe_mode": "labeled",
+      "label": "MARKET_REGULATION",
+      "label_category": "Economy",
+      "meta": "an excerpt from a political party in United Kingdom.",
+      "text": "As the economy improves, Plaid Cymru believes that everyone should benefit.",
+      "context": "This will be a growing economy where everyone benefits - not just the richest 1%. Investment and planning will provide opportunities for everybody to have a well-paid job and a good work-life balance.",
+      "hits": []
+    },
+    {
+      "row_idx": 3,
+      "probe_mode": "labeled",
+      "label": "WELFARE_POSITIVE",
+      "label_category": "Welfare and Quality of Life",
+      "meta": "an excerpt from a political party in Canada.",
+      "text": "We will deliver a higher standard of service and care,",
+      "context": "BETTER SERVICE We will make it easier for veterans to access services, including mental health services.",
+      "hits": []
+    },
+    {
+      "row_idx": 4,
+      "probe_mode": "labeled",
+      "label": "MILITARY_POSITIVE",
+      "label_category": "External Relations",
+      "meta": "an excerpt from a political party in Canada.",
+      "text": "Continue to participate in the broad international coalition against ISIS",
+      "context": "OUR CONSERVATIVE PLAN FOR A MORE SECURE CANADA To keep Canadians safe and secure, a re-elected Conservative Government will:   Enact “Declared Areas” legislation to prosecute foreign fighters",
+      "hits": []
+    },
+    {
+      "row_idx": 5,
+      "probe_mode": "labeled",
+      "label": "PEACE",
+      "label_category": "External Relations",
+      "meta": "an excerpt from a political party in Canada.",
+      "text": "Russia has used the internet and other media to manipulate public opinion and spread misinformation and falsehoods.",
+      "context": "The digital world is one more battlefield in that struggle. Russia's illegal annexation of Crimea and illegal occupation of Ukraine has been accompanied by a remarkable propaganda push by Moscow.",
+      "hits": []
+    },
+    {
+      "row_idx": 7,
+      "probe_mode": "labeled",
+      "label": "LABOUR_GROUPS_POSITIVE",
+      "label_category": "Social Groups",
+      "meta": "an excerpt from a political party in New Zealand.",
+      "text": "A minimum living wage will be established.",
+      "context": "Trustee Banks will be changed into Regional Development Banks, with savings on term deposit being guaranteed against inflation. Savings institutions will be encouraged to invest in local, private industry.",
+      "hits": []
+    },
+    {
+      "row_idx": 8,
+      "probe_mode": "labeled",
+      "label": "EQUALITY_POSITIVE",
+      "label_category": "Welfare and Quality of Life",
+      "meta": "an excerpt from a political party in United Kingdom.",
+      "text": "Improve support for groups that often face lower standards of care, such as older people and people with mental health problems or learning disabilities.",
+      "context": "Improve patient safety by updating the laws on regulation of health professionals and on cosmetic procedures. Ensure targets in the NHS are evidence-based and do not distort clinical priorities.",
+      "hits": []
+    },
+    {
+      "row_idx": 9,
+      "probe_mode": "labeled",
+      "label": "NON-ECONOMIC_DEMOGRAPHIC_GROUPS",
+      "label_category": "Social Groups",
+      "meta": "an excerpt from a political party in United Kingdom.",
+      "text": "- Restore security to excluded young people.",
+      "context": "- Expand opportunities. Our aim is that every young person between the ages of 16 and 19 will have the opportunity to either work, learn, train or take a place on our new Citizens Service.",
+      "hits": []
+    },
+    {
+      "row_idx": 11,
+      "probe_mode": "labeled",
+      "label": "EUROPE_NEGATIVE",
+      "label_category": "External Relations",
+      "meta": "an excerpt from a political party in United Kingdom.",
+      "text": "We will insist on the enforcement of maximum time limits and for transporting live animals in the EU, a stricter timetable for banning veal crates and improved rearing conditions for pigs and chickens across the EU.",
+      "context": "We will halt the trade in endangered species as pets. We will promote and extend training and qualification for those who work with livestock.",
+      "hits": []
+    }
+  ],
+  "dataset_artifact_hits": []
+}

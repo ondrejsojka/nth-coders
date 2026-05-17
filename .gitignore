@@ -1,0 +1,30 @@
+attic/
+
+# Local credentials and environments
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Third-party replication packages and downloaded datasets.
+external/*
+!external/.gitignore
+!external/README.md
+
+# Large/generated rerun artifacts. Summaries and score JSONs are committed.
+results/**/cache_*.jsonl
+results/**/openai_batches/
+*.tar.gz
+*.zip
+
+# LaTeX build outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+!results/**/*.log
+*.out
+*.synctex.gz

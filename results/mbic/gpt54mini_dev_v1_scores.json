@@ -1,0 +1,254 @@
+{
+  "results": {
+    "gpt54mini_dev_v1": {
+      "n": 100,
+      "kappa": 0.5,
+      "kappa_ci": [
+        0.3348460727736382,
+        0.6538385332257829
+      ],
+      "accuracy": 0.75,
+      "macro_f1": 0.7442455242966752,
+      "weighted_f1": 0.7442455242966752,
+      "legal_rate": 1.0,
+      "support": {
+        "Biased": 50,
+        "Non-biased": 50
+      },
+      "pred_distribution": {
+        "Biased": 65,
+        "Non-biased": 35
+      },
+      "recall": [
+        [
+          "Biased",
+          0.9,
+          50
+        ],
+        [
+          "Non-biased",
+          0.6,
+          50
+        ]
+      ],
+      "top_confusions": [
+        {
+          "gold": "Non-biased",
+          "pred": "Biased",
+          "count": 20,
+          "examples": [
+            {
+              "idx": 80,
+              "text": "In Francis, Thunberg has found a kindered spirit. The Jesuit pope has made fighting climate change and caring for God's creation a pillar of his papacy.",
+              "topic": "environment",
+              "outlet": "fox-news",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 93,
+              "text": "The former administration presented itself as a protector of students against mistreatment by student loan companies that were seeking to collect debts owed and were accused of abusing student borrowers to pad their own profits",
+              "topic": "student-debt",
+              "outlet": "breitbart",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 138,
+              "text": "Gov. Tate Reeves, who has worked for years to limit and end abortion in Mississippi, promised to take action against the state's lone abortion clinic if it continues to provide abortions during the coronavirus pandemic.",
+              "topic": "abortion",
+              "outlet": "usa-today",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 153,
+              "text": "Opposition to immunizations was once largely limited to online bullying, but now opponents are increasingly taking their harassment tactics into the real world: aggressively following legislators and doctors and, in some cases, using physical violence.",
+              "topic": "vaccines",
+              "outlet": "msnbc",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 156,
+              "text": "The conservative Heartland Institute released a report on Tuesday in which it criticized leading politicians, activists, and media outlets for using the coronavirus to push their environmental agenda.",
+              "topic": "environment",
+              "outlet": "fox-news",
+              "raw_answer": "ANSWER: Biased"
+            }
+          ]
+        },
+        {
+          "gold": "Biased",
+          "pred": "Non-biased",
+          "count": 5,
+          "examples": [
+            {
+              "idx": 200,
+              "text": "In October, Breitbart London reported that French police are allegedly actively assisting migrants to avoid detection by UK Border Force, telling them when and when not to attempt to cross the channel, according to a people smuggler.",
+              "topic": "immigration",
+              "outlet": "breitbart",
+              "raw_answer": "ANSWER: Non-biased"
+            },
+            {
+              "idx": 367,
+              "text": "The movement to ban or limit the use of natural gas in commercial and residential buildings opens a new front in the fight against climate change that could affect everything from heating systems in skyscrapers to stoves in suburban homes.",
+              "topic": "environment",
+              "outlet": "reuters",
+              "raw_answer": "ANSWER: Non-biased"
+            },
+            {
+              "idx": 454,
+              "text": "And while states like Massachusetts\u2014among others\u2014automatically cancel debt if a borrower dies or becomes disabled, New Jersey has chosen a different path, encouraging students to buy life insurance to cover their debt and take co-signers off the hook in the event of a tragedy",
+              "topic": "student-debt",
+              "outlet": "alternet",
+              "raw_answer": "ANSWER: Non-biased"
+            },
+            {
+              "idx": 837,
+              "text": "Those areas have been plagued for years by gun and gang-related violence, including Englewood and West Garfield Park.",
+              "topic": "gun-control",
+              "outlet": "federalist",
+              "raw_answer": "ANSWER: Non-biased"
+            },
+            {
+              "idx": 1150,
+              "text": "The Trump administration is proposing tariffs on up to $2.4 billion worth of French imports \u2014 including Roquefort cheese, handbags, lipstick and sparkling wine \u2014 in retaliation for France\u2019s tax on American tech giants like Google, Amazon and Facebook.",
+              "topic": "international-politics-and-world-news",
+              "outlet": "breitbart",
+              "raw_answer": "ANSWER: Non-biased"
+            }
+          ]
+        }
+      ],
+      "tag": "gpt54mini_dev_v1",
+      "model": "gpt-5.4-mini",
+      "model_tag": "gpt54mini",
+      "backend": "codex_chatgpt",
+      "backend_url": "https://chatgpt.com/backend-api/codex/responses",
+      "reasoning_effort": "",
+      "cache_path": "/home/agent/codebookss/mbic/cache_codex_chatgpt_mbic_gpt54mini_gpt54mini_dev_v1.jsonl",
+      "addendum_file": "mbic/gpt54mini_addendum_v1.txt",
+      "indices": [
+        17,
+        21,
+        35,
+        42,
+        62,
+        67,
+        80,
+        81,
+        88,
+        93,
+        97,
+        108,
+        121,
+        122,
+        130,
+        138,
+        143,
+        153,
+        156,
+        166,
+        170,
+        191,
+        200,
+        215,
+        222,
+        276,
+        283,
+        293,
+        299,
+        329,
+        336,
+        337,
+        339,
+        367,
+        378,
+        390,
+        416,
+        454,
+        466,
+        490,
+        501,
+        506,
+        544,
+        562,
+        621,
+        652,
+        671,
+        689,
+        694,
+        742,
+        756,
+        805,
+        815,
+        817,
+        823,
+        827,
+        828,
+        830,
+        835,
+        837,
+        840,
+        903,
+        909,
+        915,
+        928,
+        936,
+        941,
+        943,
+        951,
+        953,
+        1035,
+        1072,
+        1090,
+        1093,
+        1132,
+        1136,
+        1146,
+        1150,
+        1152,
+        1157,
+        1206,
+        1225,
+        1229,
+        1244,
+        1270,
+        1276,
+        1308,
+        1346,
+        1348,
+        1358,
+        1417,
+        1443,
+        1447,
+        1458,
+        1459,
+        1484,
+        1492,
+        1493,
+        1507,
+        1509
+      ]
+    }
+  },
+  "human_benchmark": {
+    "n_sentences": 1700,
+    "annotation_count_distribution": {
+      "11": 442,
+      "10": 1051,
+      "12": 180,
+      "9": 27
+    },
+    "label_prevalence": {
+      "Biased": 0.599212376933896,
+      "Non-biased": 0.4007876230661041
+    },
+    "fleiss_kappa_variable_n": 0.20493279188487304,
+    "mean_observed_agreement": 0.6181182412358883,
+    "chance_agreement": 0.519686191473747
+  },
+  "config": {
+    "dev_seed": 260515,
+    "dev_n": 100,
+    "bootstrap_resamples": 2000,
+    "zip_path": "/home/agent/codebookss/mbic/10547907.zip"
+  }
+}

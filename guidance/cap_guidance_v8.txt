@@ -1,0 +1,7 @@
+KEY CODING CONVENTIONS:
+- Code 1 (Macroeconomics) includes stock market movements, economic growth, inflation, unemployment, recession, tax policy, and budget proposals. Stock market stories (Dow, NASDAQ, rallies, crashes) are 1, not 15. Code 2 (Civil Rights) includes abortion rights and policy.
+- Stories about foreign countries are coded 19 (International Affairs) unless about U.S. military operations (16) or U.S. trade policy (18). Foreign elections, foreign crime, foreign environmental issues are all 19.
+- Code 16 (Defense) requires U.S. military, defense policy, or arms control as the primary focus. School shootings are 12, not 16.
+- Code 20 (Government Operations) covers U.S. elections, campaigns, nominations, political scandals, and officials' personal matters when newsworthy due to their office.
+- Code 12 (Law/Crime) covers criminal acts, courts, prisons. Political investigations are 20.
+- Code 29 (Sports) covers athletes even when medical conditions are mentioned. Code 26 (Weather) covers heat waves and storms.

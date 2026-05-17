@@ -1,0 +1,26 @@
+Operational addendum from the 100-item development confusion matrix:
+
+1. Be more conservative about calling a sentence Biased. MBIC crowd labels often
+   treated politically charged but ordinary news sentences as Non-biased when
+   the narrator mainly reports who did what, what was proposed, what vote or
+   lawsuit occurred, or what accusation was made.
+
+2. Do not mark Biased only because the sentence contains a controversial topic,
+   a partisan actor, a policy proposal, a legal conflict, or a quotation/claim
+   attributed to someone else. If the sentence can be read as straightforward
+   reporting of an action, proposal, vote, court filing, or attributed claim,
+   prefer Non-biased unless the narrator adds clear slant.
+
+3. Mild intensifiers or journalistic summary terms are not enough by themselves:
+   words like major, monumental, protector, accused, allowed, proposed,
+   referendum, pillar, or administration can still occur in Non-biased sentences.
+
+4. Use Biased when the narrator's own wording clearly supplies judgment or
+   slant, especially through words such as false, cover up, ridiculous, crisis,
+   hardline, abuse, kill, destroy, horde, illegals, radical, or similar loaded
+   labeling. Also use Biased when a contestable causal or predictive claim is
+   stated in the narrator's voice as fact rather than attributed.
+
+5. When uncertain between the two labels, prefer Non-biased. The goal is to
+   match the MBIC majority label, not to identify every sentence that could be
+   interpreted as having any slanted word.

@@ -1,0 +1,138 @@
+======================================================================
+BFRS Full-Dev Run — Nemotron 3 Super 120B via OpenRouter
+Paid model:  nvidia/nemotron-3-super-120b-a12b
+Free model:  nvidia/nemotron-3-super-120b-a12b:free
+Temperature: 0.6
+Workers:     2
+======================================================================
+
+Dataset: 4495 rows, 4495 with labels
+Guidance: Use OTHER only when the event genuinely does not fit any specific category — e.g...
+Allowed labels: ['ASSASSINATION', 'DRONE_ASSASSINATION', 'ATTACK_ON_STATE', 'CONVENTIONAL_ATTACK_ON_GOV_FORCES', 'GUERILLA_ATTACK_ON_GOV_FORCES', 'GOV_ATTACK_ON_NONSTATE_COMBATANTS', 'GOV_ATTACK_ON_CIVILIANS', 'RIOT', 'TERRORISM', 'THREAT_OF_VIOLENCE', 'VIOLENT_POLITICAL_DEMONSTRATION', 'OTHER']
+
+4495 items total, 0 cached, 4495 to call
+  [100/4495] last=0.5s, rate=1854/hr, ETA=142min, empty=0
+  [error attempt 1/3: Expecting value: line 9 column 1 (char 44)]
+  [200/4495] last=3.3s, rate=2100/hr, ETA=123min, empty=0
+  [300/4495] last=6.2s, rate=2179/hr, ETA=115min, empty=0
+  [400/4495] last=3.8s, rate=2297/hr, ETA=107min, empty=0
+  [500/4495] last=4.3s, rate=2245/hr, ETA=107min, empty=0
+  [600/4495] last=4.1s, rate=2265/hr, ETA=103min, empty=0
+  [700/4495] last=2.5s, rate=2217/hr, ETA=103min, empty=0
+  [800/4495] last=4.3s, rate=1990/hr, ETA=111min, empty=0
+  [900/4495] last=5.1s, rate=1923/hr, ETA=112min, empty=0
+  [1000/4495] last=1.6s, rate=1935/hr, ETA=108min, empty=0
+  [1100/4495] last=3.8s, rate=1917/hr, ETA=106min, empty=0
+  [1200/4495] last=3.1s, rate=1919/hr, ETA=103min, empty=0
+  [1300/4495] last=3.2s, rate=1857/hr, ETA=103min, empty=0
+  [1400/4495] last=1.0s, rate=1852/hr, ETA=100min, empty=0
+  [1500/4495] last=2.0s, rate=1846/hr, ETA=97min, empty=0
+  [HTTP 503 attempt 1/3 model=nvidia/nemotron-3-super-120b-a12b: <!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!]
+  [1600/4495] last=3.5s, rate=1857/hr, ETA=94min, empty=0
+  [1700/4495] last=4.2s, rate=1839/hr, ETA=91min, empty=0
+  [1800/4495] last=3.6s, rate=1838/hr, ETA=88min, empty=0
+  [1900/4495] last=14.2s, rate=1828/hr, ETA=85min, empty=0
+  [2000/4495] last=3.1s, rate=1845/hr, ETA=81min, empty=0
+  [2100/4495] last=3.6s, rate=1864/hr, ETA=77min, empty=0
+  [2200/4495] last=2.1s, rate=1879/hr, ETA=73min, empty=0
+  [2300/4495] last=3.0s, rate=1874/hr, ETA=70min, empty=0
+  [2400/4495] last=1.5s, rate=1886/hr, ETA=67min, empty=0
+  [2500/4495] last=0.9s, rate=1883/hr, ETA=64min, empty=0
+  [2600/4495] last=2.8s, rate=1881/hr, ETA=60min, empty=0
+  [error attempt 1/3: Expecting value: line 27 column 1 (char 143)]
+  [2700/4495] last=2.0s, rate=1870/hr, ETA=58min, empty=0
+  [2800/4495] last=2.6s, rate=1856/hr, ETA=55min, empty=0
+  [2900/4495] last=2.5s, rate=1853/hr, ETA=52min, empty=0
+  [3000/4495] last=3.5s, rate=1848/hr, ETA=49min, empty=0
+  [3100/4495] last=3.9s, rate=1824/hr, ETA=46min, empty=0
+  [3200/4495] last=5.8s, rate=1813/hr, ETA=43min, empty=0
+  [3300/4495] last=9.8s, rate=1806/hr, ETA=40min, empty=0
+  [3400/4495] last=2.0s, rate=1793/hr, ETA=37min, empty=0
+  [3500/4495] last=2.0s, rate=1789/hr, ETA=33min, empty=0
+  [error attempt 1/3: Expecting value: line 7 column 1 (char 33)]
+  [3600/4495] last=16.9s, rate=1773/hr, ETA=30min, empty=0
+  [3700/4495] last=4.5s, rate=1766/hr, ETA=27min, empty=0
+  [3800/4495] last=3.3s, rate=1765/hr, ETA=24min, empty=0
+  [error attempt 1/3: Expecting value: line 5 column 1 (char 22)]
+  [3900/4495] last=4.5s, rate=1772/hr, ETA=20min, empty=0
+  [4000/4495] last=2.5s, rate=1777/hr, ETA=17min, empty=0
+  [error attempt 1/3: Expecting value: line 5 column 1 (char 22)]
+  [4100/4495] last=2.5s, rate=1788/hr, ETA=13min, empty=0
+  [4200/4495] last=3.3s, rate=1770/hr, ETA=10min, empty=0
+  [error attempt 1/3: Expecting value: line 31 column 1 (char 165)]
+  [4300/4495] last=2.4s, rate=1750/hr, ETA=7min, empty=0
+  [4400/4495] last=2.1s, rate=1741/hr, ETA=3min, empty=0
+
+Inference done: 4495 completed, 0 empty, 155.4min total
+
+======================================================================
+RESULTS: n=4495
+  Cohen's kappa:  0.5687
+  Weighted F1:    0.6488
+  Accuracy:       0.6412
+  Legal label %:  99.9%
+
+Bootstrapping CI (2000 resamples)...
+  kappa 95% CI:   [0.5526, 0.5853]
+  wF1   95% CI:   [0.6346, 0.6634]
+
+Top confusion pairs:
+  ASSASSINATION                                 -> OTHER                 128
+  TERRORISM                                     -> OTHER                 124
+  OTHER                                         -> ASSASSINATION         111
+  TERRORISM                                     -> ASSASSINATION         89
+  ASSASSINATION                                 -> TERRORISM             76
+  VIOLENT_POLITICAL_DEMONSTRATION               -> RIOT                  64
+  GUERILLA_ATTACK_ON_GOV_FORCES                 -> CONVENTIONAL_ATTACK_ON_GOV_FORCES  62
+  TERRORISM                                     -> CONVENTIONAL_ATTACK_ON_GOV_FORCES  55
+  RIOT                                          -> VIOLENT_POLITICAL_DEMONSTRATION  47
+  VIOLENT_POLITICAL_DEMONSTRATION               -> ASSASSINATION         45
+  VIOLENT_POLITICAL_DEMONSTRATION               -> OTHER                 44
+  RIOT                                          -> ASSASSINATION         32
+  TERRORISM                                     -> RIOT                  29
+  OTHER                                         -> RIOT                  28
+  OTHER                                         -> TERRORISM             26
+
+Per-label performance:
+  ASSASSINATION                                 true=1434 pred=1435 correct=1120 P=0.78 R=0.78
+  ATTACK_ON_STATE                               true= 192 pred= 272 correct= 169 P=0.62 R=0.88
+  CONVENTIONAL_ATTACK_ON_GOV_FORCES             true= 152 pred= 276 correct=  86 P=0.31 R=0.57
+  DRONE_ASSASSINATION                           true=  43 pred=  18 correct=  17 P=0.94 R=0.40
+  GOV_ATTACK_ON_CIVILIANS                       true=  90 pred= 100 correct=  38 P=0.38 R=0.42
+  GOV_ATTACK_ON_NONSTATE_COMBATANTS             true= 181 pred= 251 correct= 124 P=0.49 R=0.69
+  GUERILLA_ATTACK_ON_GOV_FORCES                 true= 200 pred= 130 correct=  78 P=0.60 R=0.39
+  OTHER                                         true= 291 pred= 408 correct=  74 P=0.18 R=0.25
+  RIOT                                          true= 443 pred= 468 correct= 323 P=0.69 R=0.73
+  TERRORISM                                     true= 872 pred= 656 correct= 487 P=0.74 R=0.56
+  THREAT_OF_VIOLENCE                            true=  30 pred=  17 correct=  13 P=0.76 R=0.43
+  VIOLENT_POLITICAL_DEMONSTRATION               true= 567 pred= 461 correct= 353 P=0.77 R=0.62
+
+Full classification report:
+                                   precision    recall  f1-score   support
+
+                    ASSASSINATION       0.78      0.78      0.78      1434
+                  ATTACK_ON_STATE       0.62      0.88      0.73       192
+CONVENTIONAL_ATTACK_ON_GOV_FORCES       0.31      0.57      0.40       152
+              DRONE_ASSASSINATION       0.94      0.40      0.56        43
+          GOV_ATTACK_ON_CIVILIANS       0.38      0.42      0.40        90
+GOV_ATTACK_ON_NONSTATE_COMBATANTS       0.49      0.69      0.57       181
+    GUERILLA_ATTACK_ON_GOV_FORCES       0.60      0.39      0.47       200
+                               NA       0.00      0.00      0.00         0
+                            OTHER       0.18      0.25      0.21       291
+                             RIOT       0.69      0.73      0.71       443
+                        TERRORISM       0.74      0.56      0.64       872
+               THREAT_OF_VIOLENCE       0.76      0.43      0.55        30
+  VIOLENT_POLITICAL_DEMONSTRATION       0.77      0.62      0.69       567
+
+                         accuracy                           0.64      4495
+                        macro avg       0.56      0.52      0.52      4495
+                     weighted avg       0.67      0.64      0.65      4495
+
+======================================================================
+
+Report saved to /home/agent/codebookss/bfrs_results/bfrs_nemotron_v5_full_report.md
+Cache at /home/agent/codebookss/bfrs_results/cache_nemotron_bfrs_v5_full.jsonl

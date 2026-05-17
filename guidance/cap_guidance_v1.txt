@@ -1,0 +1,6 @@
+DISAMBIGUATION NOTES:
+- Code 16 (Defense) is for U.S. military operations, defense policy, weapons systems, arms control, and U.S.-led military actions abroad (e.g., Iraq war, Afghanistan operations, NATO missions). Also use 16 for nuclear weapons policy and U.S. responses to foreign nuclear tests.
+- Code 19 (International Affairs) covers foreign events, diplomacy, foreign country internal affairs, foreign terrorism not directly involving U.S. military, Middle East conflict, foreign elections, and international organizations. Suicide bombings abroad, civil wars, coups, and foreign political crises are 19, not 16.
+- Code 20 (Government Operations) is only for U.S. federal government operations: elections, appointments, investigations, bureaucracy, intergovernmental relations. Foreign government operations and elections are 19.
+- Code 12 (Law, Crime, and Family Issues) covers criminal acts, law enforcement, courts, and prisons regardless of the racial or political context. Police shootings and brutality cases are 12, not 2.
+- Code 14 (Community Development and Housing) covers housing costs, homelessness policy, and urban development. These are not 13 (Social Welfare) unless the primary focus is welfare programs themselves.

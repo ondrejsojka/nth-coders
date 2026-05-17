@@ -1,0 +1,10 @@
+Use OTHER only when the event genuinely does not fit any specific category — e.g.,
+unexploded ordnance injuries, or when the source and nature of violence is truly
+unknowable. Never use OTHER for targeted killings, bombings, or attacks. When a
+body is found dead — even with minimal details — classify as ASSASSINATION, since
+the BFRS codebook uses this label for all cases where a body is found with marks
+of violence or under suspicious circumstances. When a bomb, IED, or explosive
+device targets civilians, public spaces, or infrastructure (including failed/defused
+attacks), classify as TERRORISM — the intended target is key: attacks aimed at
+noncombatants = TERRORISM, attacks aimed at specific individuals = ASSASSINATION.
+When in doubt between two specific labels, pick the more specific one — not OTHER.

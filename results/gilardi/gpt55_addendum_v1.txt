@@ -1,0 +1,17 @@
+Codebook addendum for Frames II policy-frame coding:
+
+1. Choose POLICY PRESCRIPTION AND EVALUATION when the tweet proposes, supports, opposes, demands, evaluates, or reports a specific policy action, law, bill, platform moderation action, ban, repeal, transparency rule, investigation, or institutional response. This remains true even when the tweet mentions politicians, parties, Section 230, free speech, censorship, health, safety, economic benefits, or public reactions.
+
+2. Do not choose CONSTITUTIONALITY AND JURISPRUDENCE merely because the tweet mentions Section 230, censorship, free expression, platform power, or legal protections. Use CONSTITUTIONALITY only when the central frame is constitutional/legal authority, rights, courts, jurisprudence, or the permissible scope of government/corporate power, rather than whether a concrete policy should be adopted, repealed, defended, or changed.
+
+3. Use PUBLIC OPINION only when polling, social attitudes, majority/minority opinion, or public support/opposition is the central frame. Do not use PUBLIC OPINION for claims like "people are tired of censorship" or "Americans want transparency" when the tweet is mainly about what platforms or government should do.
+
+4. Use POLITICAL only for electoral strategy, partisan maneuvering, vote-trading, coalition politics, institutional power struggle, campaigning, or claims that an issue helps/hurts a party. Do not use POLITICAL merely because a politician, party, Trump, Congress, or an elected office is mentioned.
+
+5. In the Congress tweets, choose OTHER for ceremonial/local/personal/non-policy tweets, greetings, photos with officials, personal appreciation, or personnel/scandal statements that do not frame a broader public policy issue. Do not infer a policy frame from the mere presence of an officeholder.
+
+6. Use HEALTH AND SAFETY when the central concern is disease, addiction, health insurance, medical care, public health, safety from harm, or health consequences. Keep HEALTH AND SAFETY even when the tweet asks government to act, criticizes inaction, or mentions costs.
+
+7. Use ECONOMY only when costs, jobs, taxes, growth, business, financial burden, or economic distribution are the main frame. If the tweet mainly evaluates a named bill, reform, program, or official action as something that should pass, be changed, or be supported, prefer POLICY PRESCRIPTION AND EVALUATION.
+
+8. Use MORALITY when the central frame is ethical duty, moral condemnation, tolerance, dignity, religious/ethical obligation, or what is right/wrong. Use FAIRNESS AND EQUALITY when the central frame is unequal treatment, rights allocation, discrimination, or distributional inequality without primarily moralized language.

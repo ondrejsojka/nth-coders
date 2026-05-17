@@ -1,0 +1,11 @@
+# Public benchmark or source URLs
+https://doi.org/10.7910/DVN/PQYF6M
+https://doi.org/10.7910/DVN/NUWHQP
+https://doi.org/10.7910/DVN/W8VGJF
+https://www.pnas.org/doi/10.1073/pnas.2305016120
+https://manifesto-project.wzb.eu/datasets
+https://manifestoproject.wzb.eu/down/papers/handbook_2021_version_5.pdf
+https://esoc.princeton.edu/data/bfrs-political-violence-pakistan-dataset
+https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/PQYF6M
+https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/NUWHQP
+https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/W8VGJF

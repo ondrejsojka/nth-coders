@@ -1,0 +1,23 @@
+Codebook addendum for Frames II policy-frame coding:
+
+General decision rule: first identify the frame the tweet uses to make the issue meaningful. Do not automatically code a tweet as POLICY PRESCRIPTION just because it names a law, bill, vote, platform action, investigation, ban, repeal, or demand. Many tweets mention policy instruments while framing them through economy, health, morality, public opinion, political conflict, safety, or quality of life.
+
+1. Choose POLICY PRESCRIPTION AND EVALUATION when the main point is whether a concrete policy, bill, law, platform moderation rule, ban, repeal, transparency rule, investigation, or institutional response should be adopted, changed, defended, rejected, or is effective. Use this when the tweet is mainly an action/evaluation frame and no other substantive frame is more central.
+
+2. Do not choose CONSTITUTIONALITY AND JURISPRUDENCE merely because the tweet mentions Section 230, censorship, free expression, platform power, or legal protections. Use CONSTITUTIONALITY only when the central frame is constitutional/legal authority, rights, courts, jurisprudence, or the permissible scope of government/corporate power.
+
+3. Use PUBLIC OPINION when the tweet centers what people, voters, groups, polls, Americans, supporters, opponents, or the public think or want. If the main evidence is public support/opposition, code PUBLIC OPINION even if the supported object is a rule or policy.
+
+4. Use POLITICAL for electoral strategy, partisan/institutional maneuvering, party leadership, floor votes controlled by party leaders, veto strategy, impeachment/removal politics, coalition politics, or claims about politicians using an issue for power. Do not use POLITICAL merely because an officeholder is named.
+
+5. In Congress tweets, choose OTHER for ceremonial/local/personal/non-policy tweets, hearings/reviews/meetings that merely say an event occurred, greetings, photos with officials, personal appreciation, or personnel/scandal statements that do not frame a broader public policy issue.
+
+6. Use HEALTH AND SAFETY when the central concern is disease, addiction, health insurance, health care, public health, safety from harm, school/child safety, violence prevention, or health consequences. Keep HEALTH AND SAFETY even when the tweet asks government to act, criticizes inaction, or names a health bill such as TrumpCare.
+
+7. Use ECONOMY when the tweet frames the issue through budgets, balanced budgets, taxes, tax reform, jobs, wages, growth, business, economic agenda/plans, financial burden, or costs. Keep ECONOMY when a named bill or plan is discussed mainly through economic effects.
+
+8. Use MORALITY when the central frame is ethical duty, cruelty, heartlessness, tolerance, dignity, hate, religious/ethical obligation, or what is right/wrong. Moralized condemnation can dominate over FAIRNESS even when equality language appears.
+
+9. Use FAIRNESS AND EQUALITY when the central frame is unequal treatment, rights allocation, discrimination, harassment, targeted manipulation, or distributional inequality, especially when the point is who is treated fairly or unfairly.
+
+10. Use SECURITY AND DEFENSE when the tweet frames moderation or policy as protection from threats, violence, extremism, national/cyber security, or safety of a group/nation from hostile actors. Do not convert these to POLICY PRESCRIPTION simply because a protective action is mentioned.

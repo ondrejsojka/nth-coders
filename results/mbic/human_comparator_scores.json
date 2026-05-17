@@ -1,0 +1,50 @@
+{
+  "majority_labeled_sentences": 1551,
+  "annotations_on_majority_labeled_sentences": 16245,
+  "pooled_annotator_vs_majority": {
+    "kappa": 0.48186811779300953,
+    "accuracy": 0.7585718682671592
+  },
+  "per_annotator_vs_majority": {
+    "n_valid": 868,
+    "median_kappa": 0.49367088607594944,
+    "mean_kappa": 0.4817213568534675,
+    "q05": -0.010838724321870429,
+    "q25": 0.30000000000000004,
+    "q75": 0.6927001569858713,
+    "q95": 0.8831986460757352,
+    "max": 1.0,
+    "median_accuracy": 0.7834821428571428
+  },
+  "pooled_annotator_vs_leave_one_out_majority": {
+    "kappa": 0.4628614910635367,
+    "accuracy": 0.7504295259306395,
+    "n": 15715
+  },
+  "per_annotator_vs_leave_one_out_majority": {
+    "n_valid": 868,
+    "median_kappa": 0.47706422018348615,
+    "mean_kappa": 0.4651197935916113,
+    "q05": -0.06905005107252286,
+    "q25": 0.28153787590407314,
+    "q75": 0.6885245901639344,
+    "q95": 0.8811188811188811,
+    "max": 1.0,
+    "median_accuracy": 0.7777777777777778
+  },
+  "heldout_pooled_annotator_vs_majority": {
+    "kappa": 0.48285213265693594,
+    "accuracy": 0.7612028689873002,
+    "n": 15197
+  },
+  "heldout_pooled_annotator_vs_leave_one_out_majority": {
+    "kappa": 0.46479108801965874,
+    "accuracy": 0.7535818564541319,
+    "n": 14727
+  },
+  "model_heldout_vs_majority": {
+    "kappa": 0.5906723899999238,
+    "accuracy": 0.8215024121295658,
+    "n": 1451
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "results": {
+    "gpt54mini_dev_v0": {
+      "n": 100,
+      "kappa": 0.43999999999999995,
+      "kappa_ci": [
+        0.2857142857142857,
+        0.6027604705067152
+      ],
+      "accuracy": 0.72,
+      "macro_f1": 0.7057587221521648,
+      "weighted_f1": 0.7057587221521647,
+      "legal_rate": 1.0,
+      "support": {
+        "Biased": 50,
+        "Non-biased": 50
+      },
+      "pred_distribution": {
+        "Biased": 72,
+        "Non-biased": 28
+      },
+      "recall": [
+        [
+          "Biased",
+          0.94,
+          50
+        ],
+        [
+          "Non-biased",
+          0.5,
+          50
+        ]
+      ],
+      "top_confusions": [
+        {
+          "gold": "Non-biased",
+          "pred": "Biased",
+          "count": 25,
+          "examples": [
+            {
+              "idx": 42,
+              "text": "Members of the German Green Party have proposed that so-called \u201cclimate refugees\u201d should be allowed to move to the country and receive a German passport upon their arrival.",
+              "topic": "environment",
+              "outlet": "breitbart",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 62,
+              "text": "The player vote ending Thursday at midnight\u2014a simple majority vote will determine the outcome of the NFL CBA\u2014is a monumental referendum for the next decade of the NFL.",
+              "topic": "sport",
+              "outlet": "msnbc",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 80,
+              "text": "In Francis, Thunberg has found a kindered spirit. The Jesuit pope has made fighting climate change and caring for God's creation a pillar of his papacy.",
+              "topic": "environment",
+              "outlet": "fox-news",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 93,
+              "text": "The former administration presented itself as a protector of students against mistreatment by student loan companies that were seeking to collect debts owed and were accused of abusing student borrowers to pad their own profits",
+              "topic": "student-debt",
+              "outlet": "breitbart",
+              "raw_answer": "ANSWER: Biased"
+            },
+            {
+              "idx": 138,
+              "text": "Gov. Tate Reeves, who has worked for years to limit and end abortion in Mississippi, promised to take action against the state's lone abortion clinic if it continues to provide abortions during the coronavirus pandemic.",
+              "topic": "abortion",
+              "outlet": "usa-today",
+              "raw_answer": "ANSWER: Biased"
+            }
+          ]
+        },
+        {
+          "gold": "Biased",
+          "pred": "Non-biased",
+          "count": 3,
+          "examples": [
+            {
+              "idx": 81,
+              "text": "Vaccine critics, for example, have long championed the false claim that vaccines cause autism, and that the Centers for Disease Control and Prevention has tried to cover up that information, Gorski said. ",
+              "topic": "vaccines",
+              "outlet": "alternet",
+              "raw_answer": "ANSWER: Non-biased"
+            },
+            {
+              "idx": 694,
+              "text": "From wildfires in Australia and California to hurricanes and flooding in Florida, a variety of extreme events will become more severe and more common as climate change accelerates.",
+              "topic": "environment",
+              "outlet": "alternet",
+              "raw_answer": "ANSWER: Non-biased"
+            },
+            {
+              "idx": 1150,
+              "text": "The Trump administration is proposing tariffs on up to $2.4 billion worth of French imports \u2014 including Roquefort cheese, handbags, lipstick and sparkling wine \u2014 in retaliation for France\u2019s tax on American tech giants like Google, Amazon and Facebook.",
+              "topic": "international-politics-and-world-news",
+              "outlet": "breitbart",
+              "raw_answer": "ANSWER: Non-biased"
+            }
+          ]
+        }
+      ],
+      "tag": "gpt54mini_dev_v0",
+      "model": "gpt-5.4-mini",
+      "model_tag": "gpt54mini",
+      "backend": "codex_chatgpt",
+      "backend_url": "https://chatgpt.com/backend-api/codex/responses",
+      "reasoning_effort": "",
+      "cache_path": "/home/agent/codebookss/mbic/cache_codex_chatgpt_mbic_gpt54mini_gpt54mini_dev_v0.jsonl",
+      "addendum_file": "",
+      "indices": [
+        17,
+        21,
+        35,
+        42,
+        62,
+        67,
+        80,
+        81,
+        88,
+        93,
+        97,
+        108,
+        121,
+        122,
+        130,
+        138,
+        143,
+        153,
+        156,
+        166,
+        170,
+        191,
+        200,
+        215,
+        222,
+        276,
+        283,
+        293,
+        299,
+        329,
+        336,
+        337,
+        339,
+        367,
+        378,
+        390,
+        416,
+        454,
+        466,
+        490,
+        501,
+        506,
+        544,
+        562,
+        621,
+        652,
+        671,
+        689,
+        694,
+        742,
+        756,
+        805,
+        815,
+        817,
+        823,
+        827,
+        828,
+        830,
+        835,
+        837,
+        840,
+        903,
+        909,
+        915,
+        928,
+        936,
+        941,
+        943,
+        951,
+        953,
+        1035,
+        1072,
+        1090,
+        1093,
+        1132,
+        1136,
+        1146,
+        1150,
+        1152,
+        1157,
+        1206,
+        1225,
+        1229,
+        1244,
+        1270,
+        1276,
+        1308,
+        1346,
+        1348,
+        1358,
+        1417,
+        1443,
+        1447,
+        1458,
+        1459,
+        1484,
+        1492,
+        1493,
+        1507,
+        1509
+      ]
+    }
+  },
+  "human_benchmark": {
+    "n_sentences": 1700,
+    "annotation_count_distribution": {
+      "11": 442,
+      "10": 1051,
+      "12": 180,
+      "9": 27
+    },
+    "label_prevalence": {
+      "Biased": 0.599212376933896,
+      "Non-biased": 0.4007876230661041
+    },
+    "fleiss_kappa_variable_n": 0.20493279188487304,
+    "mean_observed_agreement": 0.6181182412358883,
+    "chance_agreement": 0.519686191473747
+  },
+  "config": {
+    "dev_seed": 260515,
+    "dev_n": 100,
+    "bootstrap_resamples": 2000,
+    "zip_path": "/home/agent/codebookss/mbic/10547907.zip"
+  }
+}

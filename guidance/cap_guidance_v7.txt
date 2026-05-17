@@ -1,0 +1,8 @@
+KEY CODING CONVENTIONS:
+- Code 1 (Macroeconomics) covers the general state of the economy, stock market as an economic indicator, inflation, unemployment, economic growth, recession, national debt, and tax policy. Stock market stories (Dow, NASDAQ, market rallies/crashes) are 1, not 15. Budget proposals and economic plans by politicians are 1.
+- Code 15 (Banking, Finance, and Domestic Commerce) covers specific industries, corporate mergers, banking regulation, securities regulation, and consumer protection. Individual company stories go here.
+- Code 2 (Civil Rights) covers abortion rights, racial discrimination, gender discrimination, voting rights, affirmative action, gay rights, civil liberties, and protest rights. Abortion policy debates are 2, not 3.
+- Stories about foreign countries are coded 19 (International Affairs) unless about U.S. military operations (16) or U.S. trade policy (18). Foreign elections, foreign crime, foreign environmental issues are all 19.
+- Code 16 (Defense) requires U.S. military, defense policy, or arms control as the primary focus. School shootings are 12, not 16.
+- Code 20 (Government Operations) covers U.S. elections, campaigns, nominations, political scandals, and officials' personal matters. Political campaigns about economic policy are still 1 if the economy is the substantive focus.
+- Code 12 (Law/Crime) covers criminal acts, courts, prisons. Political investigations are 20.
